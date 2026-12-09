@@ -18,7 +18,7 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#000;touch-action:manipulation}
-#app{--hc:288px;--bh:80px;--sw:clamp(100px,27vw,112px);--bw:58px;position:relative;display:flex;flex-direction:column;height:100dvh;max-width:640px;margin:0 auto}
+#app{--hc:288px;--ic:24px;--bh:80px;--sw:clamp(100px,27vw,112px);--bw:58px;position:relative;display:flex;flex-direction:column;height:100dvh;max-width:640px;margin:0 auto}
 #main{flex:1;min-height:0;display:flex;flex-direction:column;container-type:inline-size}
 </style>
 </head>
@@ -42,12 +42,21 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 #bar button{all:unset;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:#26365e;font-size:10.5px;white-space:nowrap}
 #bar button:active{background:#dfe5f5}
 #bar svg{display:block;margin:0 auto 1px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#bar button.confirm{background:#ffd9d9}
+#bar .brow{align-items:stretch}
+#bar .col{display:flex;flex-direction:column;flex:0 0 52px;border-right:1px solid #cfd6e8}
+#bar .col button{flex:1 1 0}
+#bar .col span{display:none}
+#bar .col svg{width:var(--ic);height:var(--ic);opacity:.7;margin:0}
+#bar .big{font-size:15px;font-weight:700;color:#14203a;background:#e9eef9;border-right:1px solid #cfd6e8}
+#bar .big svg{width:34px;height:34px;stroke-width:2.2;margin-bottom:3px}
+#bar .big:active{background:#cdd8f2}
+.rbtn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:block;text-align:center;margin-top:12px;padding:11px;border-radius:10px;background:#fde4e4;color:#8a1f1f;font-weight:600;font-size:15px}
+.rbtn.confirm{background:#d33;color:#fff}
 #cluster{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;border:2px solid #cfd6e8;border-right:0}
 #strip{flex:0 0 var(--sw);display:flex;flex-direction:column;background:#cfd6e8;gap:2px}
 .cell{flex:0 0 100px;min-height:0;position:relative;container-type:size;background:#fff;color:#111;cursor:pointer;overflow:hidden;transition:background .15s}
 .cell.mid{flex:0 0 80px;background:#e3e6ee;cursor:default}
-.rot{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(-90deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.rot{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(-90deg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:3px;text-align:center}
 .pname{font-size:16px;font-weight:700;line-height:1.1;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sline{display:flex;align-items:baseline;gap:8px;line-height:1}
 .num{font-size:82px;font-weight:800;line-height:.82;margin:0 4px}
@@ -63,7 +72,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
   <div class="time">00:00</div><div class="delay"></div>
 </div></div>
 
-<div id="bar"><div class="brow"><button id="bReset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg><span>Reset</span></button><button id="bUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-i18n="undo">Annuler</span></button><button id="bPause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button><button id="bEnd"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span data-i18n="end">Fin partie</span></button><button id="bSet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="settings">Réglages</span></button></div></div>
+<div id="bar"><div class="brow"><div class="col"><button id="bUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-i18n="undo">Annuler</span></button><button id="bSet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="settings">Réglages</span></button></div><button id="bPause" class="big"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button><button id="bEnd" class="big"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span data-i18n="end">Fin partie</span></button></div></div>
 
 <div class="half bottom" id="h1"><div class="inner">
   <div class="msg"></div>
@@ -120,6 +129,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <h3 data-i18n="tpp">Temps par point de match</h3><div class="chips" id="cTpp"></div>
     <h3 data-i18n="delay">Temps avant décompte (délai)</h3><div class="chips" id="cDelay"></div>
     <div class="total" id="total"></div>
+    <button id="bReset" class="rbtn"><span data-i18n="resetMatch">Remettre le match à zéro</span></button>
   </div>
   <div class="pane" id="pColors">
     <label class="crow"><span data-i18n="cActive">Joueur actif</span><input type="color" id="kActive"></label>
@@ -156,13 +166,13 @@ var TX={
 fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",
  nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",
- close:"Fermer",go:"Démarrer un nouveau match",undo:"Annuler",end:"Fin partie",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
+ close:"Fermer",resetMatch:"Remettre le match à zéro",go:"Démarrer un nouveau match",undo:"Annuler",end:"Fin partie",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adversaire",defName1:"Moi",title:"BGclock",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
 en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",
  nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",
- close:"Close",go:"Start a new match",undo:"Undo",end:"End game",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
+ close:"Close",resetMatch:"Reset the match",go:"Start a new match",undo:"Undo",end:"End game",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
  defName0:"Opponent",defName1:"Me",title:"BGclock",
  total:function(f,m,tp,d){return "Starting time per player: "+f+" ("+m+" × "+tp+"), then the clock runs after a "+d+" s delay on every move."}}
 };
@@ -342,9 +352,9 @@ $("#bEnd").addEventListener("click",endGame);
 var rt=null;
 $("#bReset").addEventListener("click",function(){
   var b=this;
-  if(b.classList.contains("confirm")){clearTimeout(rt);b.classList.remove("confirm");$("span",b).textContent="Reset";startMatch();return}
+  if(b.classList.contains("confirm")){clearTimeout(rt);b.classList.remove("confirm");$("span",b).textContent=t("resetMatch");$("#setup").classList.remove("open");startMatch();return}
   b.classList.add("confirm");$("span",b).textContent=t("sure");
-  rt=setTimeout(function(){b.classList.remove("confirm");$("span",b).textContent="Reset"},3000);
+  rt=setTimeout(function(){b.classList.remove("confirm");$("span",b).textContent=t("resetMatch")},3000);
 });
 document.addEventListener("keydown",function(e){
   if($("#setup").classList.contains("open"))return;
@@ -402,7 +412,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t(e.dataset.i18n)});
   document.querySelectorAll("#lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===cfg.lang)});
   document.querySelectorAll(".chips input").forEach(function(i){i.placeholder=t("other")});
-  $("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
+  $("#bUndo").title=t("undo");$("#bSet").title=t("settings");$("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
   var bp=$("#bPause span");if(bp&&G.state!=="paused")bp.textContent=t("pause");
 }
 document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener("click",function(){
