@@ -303,7 +303,7 @@ function render(){
     else if(G.state==="running"&&G.active===i)cls+=" active";
     e.h.className=cls;
     e.time.textContent=fmt(G.t[i]);
-    var showDelay=(G.state==="running"||G.state==="paused")&&G.active===i&&G.D>0;
+    var showDelay=(G.state==="running"||G.state==="paused")&&G.active===i&&G.D>0&&G.delay>0;
     e.delay.textContent=showDelay?fmtD(G.delay):"";
     e.num.textContent=G.score[i];e.num.style.fontSize=G.score[i]>=10?"62px":"";
     e.of.textContent="/ "+G.N;document.querySelector(".matchn").textContent=G.N;
