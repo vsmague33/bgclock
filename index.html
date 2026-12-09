@@ -64,6 +64,15 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .of{display:none}
 .away{font-size:15px;font-weight:600;opacity:.85;line-height:1.1}
 .match{font-size:16px;font-weight:300;color:#4b505c;line-height:1}
+.mcr.money{color:#4b505c;font-size:19px}
+#strip.money .cell:not(.mid){display:none}
+#cluster.money{border:0}
+#strip.money .mid .rot,#strip.craw .mid .rot{justify-content:center;align-items:center;padding-top:0}
+#strip.money .mcr,#strip.craw .mcr{text-align:center}
+#strip.money .pname{font-size:17px}
+#strip.money .cell:not(.mid) .rot{justify-content:center;padding-top:0}
+#strip.money .cell{cursor:default}
+.mcr{display:none;color:#4b505c;font-size:16px;font-weight:700;line-height:1.05}
 .matchn{font-size:54px;font-weight:800;color:#4b505c;line-height:.82;margin-left:4px}
 </style>
 
@@ -80,7 +89,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 </div></div></div>
 <div id="cluster"><div id="strip">
   <div class="cell" id="c0"><div class="rot"><div class="pname"></div><div class="sline"><span class="num">0</span><span class="of">/ 7</span></div><div class="away"></div></div></div>
-  <div class="cell mid"><div class="rot"><div class="match"><div data-i18n="matchIn1">Match</div><div data-i18n="matchIn2">en</div></div><div class="matchn">7</div></div></div>
+  <div class="cell mid"><div class="rot"><div class="match"><div data-i18n="matchIn1">Match</div><div data-i18n="matchIn2">en</div></div><div class="matchn">7</div><div class="mcr"><div class="mcr1"></div><div class="mcr2"></div></div></div></div>
   <div class="cell" id="c1"><div class="rot"><div class="pname"></div><div class="sline"><span class="num">0</span><span class="of">/ 7</span></div><div class="away"></div></div></div>
 </div></div>
 </div>
@@ -125,8 +134,10 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <button class="tab" data-p="pParams" data-i18n="tabParams">Paramètres</button>
   </div>
   <div class="pane on" id="pMatch">
-    <h3 data-i18n="matchLen">Longueur du match (points)</h3><div class="chips" id="cMatch"></div>
-    <h3 data-i18n="tpp">Temps par point de match</h3><div class="chips" id="cTpp"></div>
+    <h3 data-i18n="mode">Type de partie</h3><div class="chips" id="cMode"><button class="chip" data-m="match" data-i18n="modeMatch">Match</button><button class="chip" data-m="money" data-i18n="modeMoney">Money game</button></div>
+    <div id="gMatch"><h3 data-i18n="matchLen">Longueur du match (points)</h3><div class="chips" id="cMatch"></div>
+    <h3 data-i18n="tpp">Temps par point de match</h3><div class="chips" id="cTpp"></div></div>
+    <div id="gMoney" style="display:none"><h3 data-i18n="moneyTime">Temps par joueur</h3><div class="chips" id="cMoney"></div></div>
     <h3 data-i18n="delay">Temps avant décompte (délai)</h3><div class="chips" id="cDelay"></div>
     <div class="total" id="total"></div>
     <button id="bReset" class="rbtn"><span data-i18n="resetMatch">Remettre le match à zéro</span></button>
@@ -156,7 +167,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)};
-var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,wake:true,tenths:true,lang:"fr",name0:"Adversaire",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
+var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,wake:true,tenths:true,lang:"fr",mode:"match",moneyMin:15,name0:"Adversaire",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
 var cfg=Object.assign({},DEF);
 try{var s=JSON.parse(localStorage.getItem("bgclock")||"{}");Object.assign(cfg,s)}catch(e){}
 if(cfg.lang!=="en")cfg.lang="fr";
@@ -166,13 +177,13 @@ var TX={
 fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",
  nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",
- close:"Fermer",resetMatch:"Remettre le match à zéro",go:"Démarrer un nouveau match",undo:"Annuler",end:"Fin partie",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
+ close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Démarrer un nouveau match",undo:"Annuler",end:"Fin partie",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adversaire",defName1:"Moi",title:"BGclock",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
 en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",
  nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",
- close:"Close",resetMatch:"Reset the match",go:"Start a new match",undo:"Undo",end:"End game",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
+ close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"Start a new match",undo:"Undo",end:"End game",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
  defName0:"Opponent",defName1:"Me",title:"BGclock",
  total:function(f,m,tp,d){return "Starting time per player: "+f+" ("+m+" × "+tp+"), then the clock runs after a "+d+" s delay on every move."}}
 };
@@ -180,19 +191,19 @@ function t(k){return (TX[cfg.lang]||TX.fr)[k]}
 function save(){try{localStorage.setItem("bgclock",JSON.stringify(cfg))}catch(e){}}
 
 /* ---------- état ---------- */
-var G={state:"idle",active:null,t:[0,0],delay:0,score:[0,0],flagged:null,winner:null,hist:[],last:0,lastSwitch:0,N:7,D:12000};
+var G={state:"idle",active:null,t:[0,0],delay:0,score:[0,0],flagged:null,winner:null,hist:[],log:[],last:0,lastSwitch:0,N:7,D:12000};
 var started=false;
 function startMatch(){
   var fresh=G.state==="idle"&&G.score[0]===0&&G.score[1]===0;
   if(started&&!fresh){
-    G.hist.push({full:true,t:G.t.slice(),active:G.active,delay:G.delay,score:G.score.slice(),N:G.N,D:G.D});
+    G.hist.push({full:true,t:G.t.slice(),active:G.active,delay:G.delay,score:G.score.slice(),log:G.log.slice(),N:G.N,D:G.D,money:G.money});
     if(G.hist.length>50)G.hist.shift();
   }
   started=true;
   var keep=G.hist;
-  G.N=cfg.match;G.D=cfg.delay*1000;
-  var total=cfg.match*cfg.tpp*1000;
-  G.t=[total,total];G.score=[0,0];G.state="idle";G.active=null;G.delay=G.D;
+  G.money=cfg.mode==="money";G.N=G.money?9999:cfg.match;G.D=cfg.delay*1000;
+  var total=G.money?cfg.moneyMin*60000:cfg.match*cfg.tpp*1000;
+  G.t=[total,total];G.score=[0,0];G.log=[];G.state="idle";G.active=null;G.delay=G.D;
   G.flagged=null;G.winner=null;G.hist=keep;stopAlarm();render();
 }
 
@@ -269,7 +280,7 @@ function undo(){
   var h=G.hist.pop();
   stopAlarm();
   G.t=h.t;G.active=h.active;G.delay=h.delay;G.flagged=null;
-  if(h.full){G.score=h.score;G.N=h.N;G.D=h.D;}
+  if(h.full){G.score=h.score;G.log=h.log||[];G.N=h.N;G.D=h.D;G.money=!!h.money;}
   G.winner=G.score[0]>=G.N?0:(G.score[1]>=G.N?1:null);
   G.state=(G.active===null)?"idle":"paused";
   render();
@@ -282,10 +293,24 @@ function endGame(){
   G.state="idle";G.active=null;G.delay=G.D;G.flagged=null;
   render();
 }
+/* Crawford : rejoue les points marqués dans l'ordre */
+function crawfordPhase(){
+  if(G.money)return "money";
+  if(G.N<2||G.winner!==null)return "normal";
+  var s=[0,0],ph="normal";
+  for(var k=0;k<G.log.length;k++){
+    s[G.log[k]]++;
+    if(ph==="crawford")ph="post";
+    else if(ph==="normal"&&(s[0]===G.N-1||s[1]===G.N-1))ph="crawford";
+  }
+  return ph;
+}
 function changeScore(i,d){
+  if(G.money)return;
   var v=Math.max(0,Math.min(G.N,G.score[i]+d));
   if(v===G.score[i])return;
   G.score[i]=v;
+  if(d>0)G.log.push(i);else{var k=G.log.lastIndexOf(i);if(k>=0)G.log.splice(k,1)}
   if(v>=G.N){
     if(G.state==="running")tick();
     G.winner=i;if(G.state==="running")G.state="paused";stopAlarm();
@@ -325,6 +350,12 @@ function render(){
         else if(G.state==="paused"&&G.active===i)m=t("pause");
     e.msg.textContent=m;
   }
+  var ph=crawfordPhase(),mm=document.querySelector(".match"),mn=document.querySelector(".matchn"),mc=document.querySelector(".mcr");
+  mm.style.display=mn.style.display=ph==="normal"?"":"none";
+  mc.style.display=ph==="normal"?"none":"block";
+  mc.classList.toggle("money",ph==="money");$("#strip").classList.toggle("money",!!G.money);$("#strip").classList.toggle("craw",ph==="crawford"||ph==="post");$("#cluster").classList.toggle("money",!!G.money);
+  document.querySelector(".mcr1").textContent=ph==="post"?"Post":ph==="money"?"Money":"Crawford";
+  document.querySelector(".mcr2").textContent=ph==="post"?"Crawford":ph==="money"?"Game":"";
   $("#bPause span").textContent=G.state==="paused"?t("resume"):t("pause");
 }
 setInterval(function(){if(G.state==="running"){tick();render()}},50);
@@ -379,18 +410,23 @@ function chips(id,vals,key,label,unitCustom){
 }
 function sec(v){if(v<60)return v+" s";var m=Math.floor(v/60),r=v%60;return r?m+" min "+r:m+" min"}
 function refreshSetup(skip){
-  [["#cMatch","match"],["#cTpp","tpp"],["#cDelay","delay"]].forEach(function(p){
+  [["#cMatch","match"],["#cTpp","tpp"],["#cDelay","delay"],["#cMoney","moneyMin"]].forEach(function(p){
     var box=$(p[0]),found=false;
     box.querySelectorAll(".chip").forEach(function(c){var on=+c.dataset.v===cfg[p[1]];c.classList.toggle("on",on);if(on)found=true});
     var inp=$("input",box);if(inp!==skip)inp.value=found?"":cfg[p[1]];
   });
+  var mo=cfg.mode==="money";
+  $("#gMatch").style.display=mo?"none":"";$("#gMoney").style.display=mo?"":"none";
+  document.querySelectorAll("#cMode .chip").forEach(function(c){c.classList.toggle("on",c.dataset.m===cfg.mode)});
   var tot=cfg.match*cfg.tpp;
-  $("#total").textContent=t("total")(fmt(tot*1000),cfg.match,sec(cfg.tpp),cfg.delay);
+  $("#total").textContent=mo?t("totalMoney")(fmt(cfg.moneyMin*60000),cfg.delay):t("total")(fmt(tot*1000),cfg.match,sec(cfg.tpp),cfg.delay);
   $("#oSound").checked=cfg.sound;$("#oVibe").checked=cfg.vibe;$("#oClick").checked=cfg.click;$("#oWake").checked=cfg.wake;$("#oTenths").checked=cfg.tenths;
 }
 chips("#cMatch",[1,3,5,7,9,11,13,15,17,21],"match",String,"points");
 chips("#cTpp",[30,60,90,120,180],"tpp",sec,"s");
+chips("#cMoney",[5,10,15,20,30,45,60],"moneyMin",function(v){return v+" min"},"min");
 chips("#cDelay",[0,5,10,12,15],"delay",function(v){return v+" s"},"s");
+document.querySelectorAll("#cMode .chip").forEach(function(c){c.addEventListener("click",function(){cfg.mode=c.dataset.m;save();refreshSetup()})});
 [["#oSound","sound"],["#oVibe","vibe"],["#oClick","click"],["#oWake","wake"],["#oTenths","tenths"]].forEach(function(p){
   $(p[0]).addEventListener("change",function(){cfg[p[1]]=this.checked;save();render();if(p[1]==="sound"&&this.checked){audio();beep(0,880,.15,.3)}});
 });
