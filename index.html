@@ -130,7 +130,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <button id="cdef" data-i18n="cdef">Couleurs par défaut</button>
   </div>
   <div class="pane" id="pParams">
-    <label class="prow"><span data-i18n="nBottom">Joueur du bas</span><input type="text" id="nBottom" maxlength="14" placeholder="Valéry"></label>
+    <label class="prow"><span data-i18n="nBottom">Joueur du bas</span><input type="text" id="nBottom" maxlength="14" placeholder="Moi"></label>
     <label class="prow"><span data-i18n="nTop">Joueur du haut</span><input type="text" id="nTop" maxlength="14" placeholder="Adversaire"></label>
     <label class="row"><span data-i18n="oSound">Alarme sonore</span><input type="checkbox" id="oSound"></label>
     <label class="row"><span data-i18n="oVibe">Vibration</span><input type="checkbox" id="oVibe"></label>
@@ -146,23 +146,24 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)};
-var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,wake:true,tenths:true,lang:"fr",name0:"Adversaire",name1:"Valéry",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
+var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,wake:true,tenths:true,lang:"fr",name0:"Adversaire",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
 var cfg=Object.assign({},DEF);
 try{var s=JSON.parse(localStorage.getItem("bgclock")||"{}");Object.assign(cfg,s)}catch(e){}
 if(cfg.lang!=="en")cfg.lang="fr";
+if(cfg.name1==="Valéry")cfg.name1=(cfg.lang==="en"?"Me":"Moi");
 if(cfg.name0==="Opp.")cfg.name0="Adversaire";
 var TX={
 fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",
  nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",
  close:"Fermer",go:"Démarrer un nouveau match",undo:"Annuler",end:"Fin partie",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
- defName0:"Adversaire",title:"BGclock",
+ defName0:"Adversaire",defName1:"Moi",title:"BGclock",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
 en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",
  nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",
  close:"Close",go:"Start a new match",undo:"Undo",end:"End game",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
- defName0:"Opponent",title:"BGclock",
+ defName0:"Opponent",defName1:"Me",title:"BGclock",
  total:function(f,m,tp,d){return "Starting time per player: "+f+" ("+m+" × "+tp+"), then the clock runs after a "+d+" s delay on every move."}}
 };
 function t(k){return (TX[cfg.lang]||TX.fr)[k]}
@@ -401,12 +402,13 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t(e.dataset.i18n)});
   document.querySelectorAll("#lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===cfg.lang)});
   document.querySelectorAll(".chips input").forEach(function(i){i.placeholder=t("other")});
-  $("#nTop").placeholder=t("defName0");
+  $("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
   var bp=$("#bPause span");if(bp&&G.state!=="paused")bp.textContent=t("pause");
 }
 document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener("click",function(){
   var old=cfg.lang,nw=b.dataset.lang;if(old===nw)return;
   if(cfg.name0===TX[old].defName0){cfg.name0=TX[nw].defName0;$("#nTop").value=cfg.name0}
+  if(cfg.name1===TX[old].defName1){cfg.name1=TX[nw].defName1;$("#nBottom").value=cfg.name1}
   cfg.lang=nw;save();applyLang();refreshSetup();render();
 })});
 /* ---------- noms ---------- */
