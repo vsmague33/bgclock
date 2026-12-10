@@ -36,7 +36,13 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .half.top .inner{transform:rotate(180deg)}
 .inner{padding-top:calc((var(--hc) - var(--bh))/2) !important;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:0 4%}
 .time{font-family:"BGMono",ui-monospace,"Roboto Mono","Courier New",monospace;font-weight:700;font-size:min(28vw,128px,15vh);font-size:min(28cqw,128px,15dvh);line-height:1;letter-spacing:-.02em}
-.delay{font-family:"BGMono",ui-monospace,"Courier New",monospace;font-size:min(11vw,52px,8vh);font-size:min(11vw,52px,8dvh);margin-top:.35em;min-height:1.2em;opacity:.85}
+.delay{font-family:"BGMono",ui-monospace,"Courier New",monospace;font-size:min(11vw,52px,8vh);font-size:min(11vw,52px,8dvh);margin-top:.5em;min-height:1.2em;opacity:.85;position:relative;display:flex;align-items:center;justify-content:center}
+.dring{position:absolute;left:50%;top:50%;width:1.75em;height:1.75em;margin:-.875em 0 0 -.875em;transform:rotate(-90deg);pointer-events:none;display:none;overflow:visible}
+.delay.on .dring{display:block}
+.dring circle{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.dring .rbg{opacity:.16}
+.dring .rfg{opacity:.75;stroke-dasharray:289.03;stroke-dashoffset:0}
+body.tn .dt{font-size:.6em}
 .msg{text-align:center;font-weight:700;font-size:min(7vw,32px);min-height:1.3em;margin-bottom:.4em}
 
 #bar{display:flex;flex-direction:column;background:var(--bar);flex:0 0 var(--bh);height:var(--bh);margin-right:var(--sw)}
@@ -77,20 +83,20 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 #strip.money .cell{cursor:default}
 .mcr{display:none;color:#4b505c;font-size:16px;font-weight:700;line-height:1.05}
 .cell.mid .rot{width:80px}
-@media (max-height:700px){.time{font-size:min(28vw,128px,13vh)}.delay{font-size:min(9vw,40px,6vh);margin-top:.2em}}
+@media (max-height:700px){.time{font-size:min(28vw,128px,13vh)}.delay{font-size:min(9vw,40px,6vh);margin-top:.35em}.inner{padding-top:calc((var(--hc) - var(--bh))/2 - 24px) !important}}
 .matchn{font-size:54px;font-weight:800;color:#4b505c;line-height:.82;margin-left:4px}
 </style>
 
 <div class="half top" id="h0"><div class="inner">
   <div class="msg"></div>
-  <div class="time">00:00</div><div class="delay"></div>
+  <div class="time">00:00</div><div class="delay"><svg class="dring" viewBox="0 0 100 100"><circle class="rbg" cx="50" cy="50" r="46"/><circle class="rfg" cx="50" cy="50" r="46"/></svg><span class="dt"></span></div>
 </div></div>
 
 <div id="bar"><div class="brow"><div class="col"><button id="bUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-i18n="undo">Annuler</span></button><button id="bSet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="settings">Réglages</span></button></div><button id="bPause" class="big"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button><button id="bEnd" class="big"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>Fin partie</span></button></div></div>
 
 <div class="half bottom" id="h1"><div class="inner">
   <div class="msg"></div>
-  <div class="time">00:00</div><div class="delay"></div>
+  <div class="time">00:00</div><div class="delay"><svg class="dring" viewBox="0 0 100 100"><circle class="rbg" cx="50" cy="50" r="46"/><circle class="rfg" cx="50" cy="50" r="46"/></svg><span class="dt"></span></div>
 </div></div></div>
 <div id="cluster"><div id="strip">
   <div class="cell" id="c0"><div class="rot"><div class="pname"></div><div class="sline"><span class="num">0</span><span class="of">/ 7</span></div><div class="away"></div></div></div>
@@ -165,7 +171,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.10-g<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.10-h<br>Created by Valéry Smague 2026</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
 </div></div>
@@ -174,7 +180,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)};
-var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,wake:true,tenths:true,lang:"fr",mode:"match",moneyMin:15,name0:"Adversaire",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
+var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,wake:true,tenths:false,lang:"fr",mode:"match",moneyMin:15,name0:"Adversaire",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
 var cfg=Object.assign({},DEF);
 try{var s=JSON.parse(localStorage.getItem("bgclock")||"{}");Object.assign(cfg,s)}catch(e){}
 if(cfg.lang!=="en")cfg.lang="fr";
@@ -340,7 +346,7 @@ function fmt(ms){
 function fmtD(ms){return cfg.tenths?(Math.ceil(ms/100)/10).toFixed(1):String(Math.ceil(ms/1000))}
 var els=[0,1].map(function(i){
   var h=$("#h"+i),c=$("#c"+i);
-  return {h:h,c:c,time:$(".time",h),delay:$(".delay",h),msg:$(".msg",h),num:$(".num",c),of:$(".of",c),score:c,away:$(".away",c),pname:$(".pname",c)};
+  return {h:h,c:c,time:$(".time",h),delay:$(".delay",h),dt:$(".dt",h),ring:$(".rfg",h),msg:$(".msg",h),num:$(".num",c),of:$(".of",c),score:c,away:$(".away",c),pname:$(".pname",c)};
 });
 function render(){
   for(var i=0;i<2;i++){
@@ -353,7 +359,7 @@ function render(){
     e.h.className=cls;
     e.time.textContent=fmt(G.t[i]);
     var showDelay=(G.state==="running"||G.state==="paused")&&G.active===i&&G.D>0&&G.delay>0;
-    e.delay.textContent=showDelay?fmtD(G.delay):"";
+    e.dt.textContent=showDelay?fmtD(G.delay):"";e.delay.classList.toggle("on",!!showDelay);if(showDelay)e.ring.style.strokeDashoffset=(289.03*(1-Math.max(0,Math.min(1,G.delay/G.D)))).toFixed(1);document.body.classList.toggle("tn",!!cfg.tenths);
     e.num.textContent=G.score[i];e.num.style.fontSize=G.score[i]>=10?"62px":"";
     e.of.textContent="/ "+G.N;document.querySelector(".matchn").textContent=G.N;
     e.pname.textContent=cfg["name"+i]||"";var aw=G.N-G.score[i];e.away.textContent=aw>0?aw+" away":t("won");
