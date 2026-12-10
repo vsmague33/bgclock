@@ -56,8 +56,8 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .ver{margin-top:12px;text-align:center;font-size:11px;color:#8a93ad}
 .rbtn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:block;text-align:center;margin-top:12px;padding:11px;border-radius:10px;background:#fde4e4;color:#8a1f1f;font-weight:600;font-size:15px}
 .rbtn.confirm{background:#d33;color:#fff}
-#cluster{position:absolute;z-index:3;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);display:flex;border:2px solid #cfd6e8;border-right:0}
-#strip{flex:0 0 var(--sw);display:flex;flex-direction:column;background:#cfd6e8;gap:2px}
+#cluster{position:absolute;z-index:3;left:calc(100% - var(--sw) - 2px);top:50%;width:calc(var(--sw) + 2px);-webkit-transform:translateY(-50%);transform:translateY(-50%);display:flex;border:2px solid #cfd6e8;border-right:0}
+#strip{flex:1 1 auto;min-width:0;width:100%;display:flex;flex-direction:column;background:#cfd6e8;gap:2px}
 .cell{flex:0 0 100px;height:100px;min-height:0;position:relative;background:#fff;color:#111;cursor:pointer;overflow:hidden;transition:background .15s}
 .cell.mid{flex:0 0 80px;height:80px;background:#e3e6ee;cursor:default}
 .rot{position:absolute;left:50%;top:50%;width:100px;height:var(--sw);-webkit-transform:translate(-50%,-50%) rotate(-90deg);transform:translate(-50%,-50%) rotate(-90deg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:3px;text-align:center}
@@ -70,7 +70,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .match{font-size:16px;font-weight:300;color:#4b505c;line-height:1}
 .mcr.money{color:#4b505c;font-size:19px}
 #strip.money .cell:not(.mid){display:none}
-#cluster.money{border:0}
+#cluster.money{border:0;width:var(--sw);left:calc(100% - var(--sw))}
 #strip.money .mid .rot,#strip.craw .mid .rot{justify-content:center;align-items:center;padding-top:0}
 #strip.money .mcr,#strip.craw .mcr{text-align:center}
 #strip.money .pname{font-size:17px}
@@ -79,6 +79,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .mcr{display:none;color:#4b505c;font-size:16px;font-weight:700;line-height:1.05}
 .cell.mid .rot{width:80px}
 @media (max-height:700px){.time{font-size:min(28vw,128px,13vh)}.delay{font-size:min(9vw,40px,6vh);margin-top:.35em}.inner{padding-top:calc((var(--hc) - var(--bh))/2 - 24px) !important}}
+@media (max-height:480px){.inner{padding-top:0 !important}.time{font-size:min(28vw,128px,17vh)}.delay{font-size:min(9vw,40px,7vh);margin-top:.15em}}
 .matchn{font-size:54px;font-weight:800;color:#4b505c;line-height:.82;margin-left:4px}
 </style>
 
@@ -166,7 +167,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.10-m<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.10-p<br>Created by Valéry Smague 2026</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
 </div></div>
@@ -343,7 +344,9 @@ var els=[0,1].map(function(i){
   var h=$("#h"+i),c=$("#c"+i);
   return {h:h,c:c,time:$(".time",h),delay:$(".delay",h),dt:$(".dt",h),msg:$(".msg",h),num:$(".num",c),of:$(".of",c),score:c,away:$(".away",c),pname:$(".pname",c)};
 });
-function render(){
+function layoutFix(){try{var a=document.getElementById("app"),cl=document.getElementById("cluster");if(!a||!cl)return;var w=a.clientWidth||window.innerWidth;var sw=Math.max(100,Math.min(112,Math.round((window.innerWidth||w)*0.27)));a.style.setProperty("--sw",sw+"px");var mo=cl.classList.contains("money");var cw=sw+(mo?0:2);cl.style.width=cw+"px";cl.style.left=(w-cw)+"px";cl.style.right="auto"}catch(e){}}
+window.addEventListener("resize",layoutFix);window.addEventListener("orientationchange",function(){setTimeout(layoutFix,200)});
+function render(){layoutFix();
   for(var i=0;i<2;i++){
     var e=els[i];
     var cls="half "+(i===0?"top":"bottom");
