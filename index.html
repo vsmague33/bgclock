@@ -6,8 +6,8 @@
 <title>BGclock</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8ea6d8">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="Pendule de backgammon à deux joueurs. On règle la longueur du match, le temps par point et le délai avant décompte, puis chaque joueur touche son demi-écran après son coup. Alarme sonore et écran rouge quand le temps est écoulé. Ressemble à une horloge d'échecs avec délai Bronstein.">
 <style>
@@ -166,7 +166,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.10-j<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.10-m<br>Created by Valéry Smague 2026</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
 </div></div>
@@ -230,8 +230,8 @@ function beep(t0,freq,dur,vol){
 function clickSound(){
   if(!cfg.click)return;var c=audio();if(!c)return;
   var o=c.createOscillator(),g=c.createGain(),t=c.currentTime;
-  o.type="sine";o.frequency.setValueAtTime(680,t);o.frequency.exponentialRampToValueAtTime(320,t+.06);
-  g.gain.setValueAtTime(.42,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);
+  o.type="sine";o.frequency.setValueAtTime(780,t);o.frequency.exponentialRampToValueAtTime(380,t+.06);
+  g.gain.setValueAtTime(.24,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);
   o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.1);
 }
 function startAlarm(){
