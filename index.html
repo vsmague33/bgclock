@@ -140,7 +140,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <h3 data-i18n="tpp">Temps par point de match</h3><div class="chips" id="cTpp"></div></div>
     <div id="gMoney" style="display:none"><h3 data-i18n="moneyTime">Temps par joueur</h3><div class="chips" id="cMoney"></div></div>
     <h3 data-i18n="delay">Temps avant décompte (délai)</h3><div class="chips" id="cDelay"></div>
-    <div class="total" id="total"></div>
+    <div class="total" id="total" style="display:none"></div>
     <button id="bReset" class="rbtn"><span data-i18n="resetMatch">Remettre le match à zéro</span></button>
   </div>
   <div class="pane" id="pColors">
@@ -160,8 +160,8 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <label class="row"><span data-i18n="oTenths">Dixièmes de seconde sur le délai</span><input type="checkbox" id="oTenths"></label>
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
+    <div class="ver">BGclock · version 2026.12.10-a</div>
   </div>
-  <div class="ver">BGclock · version 2026.12.09-h · Crawford, Money game</div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Démarrer un nouveau match</button></div>
 </div></div>
 
@@ -373,11 +373,12 @@ els.forEach(function(e,i){
   });
   var lp=null,done=false;
   e.score.addEventListener("pointerdown",function(ev){
-    ev.stopPropagation();done=false;clearTimeout(lp);
+    ev.stopPropagation();done=false;clearTimeout(lp);lp=null;
+    if(G.state==="running")return;
     lp=setTimeout(function(){done=true;lp=null;changeScore(i,-1);if(navigator.vibrate){try{navigator.vibrate(40)}catch(x){}}},500);
   });
   e.score.addEventListener("pointerup",function(){
-    if(lp){clearTimeout(lp);lp=null;if(!done)changeScore(i,1)}
+    if(lp){clearTimeout(lp);lp=null;if(!done&&G.state!=="running")changeScore(i,1)}
   });
   ["pointerleave","pointercancel"].forEach(function(n){e.score.addEventListener(n,function(){clearTimeout(lp);lp=null})});
   e.score.addEventListener("contextmenu",function(ev){ev.preventDefault()});
