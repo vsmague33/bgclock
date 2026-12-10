@@ -115,6 +115,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .actions{display:flex;gap:8px;margin-top:16px}
 .actions button{all:unset;cursor:pointer;flex:1;text-align:center;padding:13px;border-radius:12px;font-weight:600}
 #go{background:#34b38f;color:#06281e}
+#go.confirm{background:#d33;color:#fff}
 #close{background:#e8ecf7}
 .tabs{display:flex;gap:6px;margin-bottom:6px}
 .tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 4px;border-radius:10px;background:#e8ecf7;font-size:14px;font-weight:600}
@@ -125,7 +126,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .prow input{flex:1;max-width:210px;padding:9px;border:1px solid #b9c3e0;border-radius:10px;font-size:15px;user-select:text;-webkit-user-select:text}
 .crow input[type=color]{width:56px;height:36px;border:1px solid #b9c3e0;border-radius:8px;padding:2px;background:#fff;cursor:pointer}
 #cdef{all:unset;cursor:pointer;display:block;text-align:center;padding:10px;border-radius:10px;background:#e8ecf7;margin-top:8px}
-#fs{background:#e8ecf7;margin-top:6px;display:block;text-align:center;padding:10px;border-radius:10px;cursor:pointer}
+#fs,#manual{background:#e8ecf7;color:inherit;text-decoration:none;margin-top:6px;display:block;text-align:center;padding:10px;border-radius:10px;cursor:pointer}
 </style>
 <div id="setup"><div id="panel">
   <div class="hd"><h2 data-i18n="settings">Réglages</h2><div class="lang" id="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div></div>
@@ -141,7 +142,6 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <div id="gMoney" style="display:none"><h3 data-i18n="moneyTime">Temps par joueur</h3><div class="chips" id="cMoney"></div></div>
     <h3 data-i18n="delay">Temps avant décompte (délai)</h3><div class="chips" id="cDelay"></div>
     <div class="total" id="total" style="display:none"></div>
-    <button id="bReset" class="rbtn"><span data-i18n="resetMatch">Remettre le match à zéro</span></button>
   </div>
   <div class="pane" id="pColors">
     <label class="crow"><span data-i18n="cActive">Joueur actif</span><input type="color" id="kActive"></label>
@@ -160,9 +160,10 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <label class="row"><span data-i18n="oTenths">Dixièmes de seconde sur le délai</span><input type="checkbox" id="oTenths"></label>
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
-    <div class="ver">BGclock · version 2026.12.10-a<br>Created by Valéry Smague 2027</div>
+    <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
+    <div class="ver">BGclock · version 2026.12.10-e<br>Created by Valéry Smague 2026</div>
   </div>
-  <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Démarrer un nouveau match</button></div>
+  <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
 </div></div>
 
 <script>
@@ -178,14 +179,14 @@ if(cfg.name0==="Opp.")cfg.name0="Adversaire";
 var TX={
 fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",
- nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",
- close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Démarrer un nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
+ nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
+ close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adversaire",defName1:"Moi",title:"BGclock",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
 en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",
- nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",
- close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"Start a new match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
+ nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
+ close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"New match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
  defName0:"Opponent",defName1:"Me",title:"BGclock",
  total:function(f,m,tp,d){return "Starting time per player: "+f+" ("+m+" × "+tp+"), then the clock runs after a "+d+" s delay on every move."}}
 };
@@ -387,12 +388,6 @@ $("#bPause").addEventListener("click",pause);
 $("#bUndo").addEventListener("click",undo);
 $("#bEnd").addEventListener("click",function(){if(G.winner!==null||G.state==="flag")startMatch();else endGame()});
 var rt=null;
-$("#bReset").addEventListener("click",function(){
-  var b=this;
-  if(b.classList.contains("confirm")){clearTimeout(rt);b.classList.remove("confirm");$("span",b).textContent=t("resetMatch");$("#setup").classList.remove("open");startMatch();return}
-  b.classList.add("confirm");$("span",b).textContent=t("sure");
-  rt=setTimeout(function(){b.classList.remove("confirm");$("span",b).textContent=t("resetMatch")},3000);
-});
 document.addEventListener("keydown",function(e){
   if($("#setup").classList.contains("open"))return;
   if(e.key==="ArrowLeft"||e.key==="a")tap(0);
@@ -440,9 +435,16 @@ function openSetup(){if(G.state==="running")pause();refreshSetup();$("#setup").c
 $("#bSet").addEventListener("click",openSetup);
 $("#close").addEventListener("click",function(){$("#setup").classList.remove("open");save()});
 $("#go").addEventListener("click",function(){
+  var b=this,fresh=G.state==="idle"&&G.score[0]===0&&G.score[1]===0;
+  if(!fresh&&!b.classList.contains("confirm")){
+    b.classList.add("confirm");b.textContent=t("sure");
+    rt=setTimeout(function(){b.classList.remove("confirm");b.textContent=t("go")},3000);return;
+  }
+  clearTimeout(rt);b.classList.remove("confirm");b.textContent=t("go");
   if(cfg.match<1)cfg.match=1;
   save();$("#setup").classList.remove("open");startMatch();
 });
+try{if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)$("#fs").style.display="none"}catch(e){}
 $("#fs").addEventListener("click",function(){
   try{var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}
 });
@@ -456,6 +458,7 @@ function applyLang(){
   document.querySelectorAll(".chips input").forEach(function(i){i.placeholder=t("other")});
   $("#bUndo").title=t("undo");$("#bSet").title=t("settings");$("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
   var bp=$("#bPause span");if(bp&&G.state!=="paused")bp.textContent=t("pause");
+  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf");
 }
 document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener("click",function(){
   var old=cfg.lang,nw=b.dataset.lang;if(old===nw)return;
