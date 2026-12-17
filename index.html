@@ -32,6 +32,8 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .half.paused{background:var(--paused)}
 .half.win{background:var(--win)}
 .half.flag{background:var(--flag);color:#fff;animation:blink .5s steps(2) 12}
+@keyframes blink2{50%{background:#ff9a9a}}
+.half.low{background:var(--flag);color:#fff;animation:blink2 1s steps(2) infinite}
 @keyframes blink{50%{background:#fff;color:var(--flag)}}
 .half.top .inner{transform:rotate(180deg)}
 .inner{padding-top:calc((var(--hc) - var(--bh))/2) !important;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:0 4%}
@@ -164,13 +166,15 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <label class="row"><span data-i18n="oSound">Alarme sonore</span><input type="checkbox" id="oSound"></label>
     <label class="row"><span data-i18n="oVibe">Vibration</span><input type="checkbox" id="oVibe"></label>
     <label class="row"><span data-i18n="oClick">Clic à chaque coup</span><input type="checkbox" id="oClick"></label>
-    <label class="row"><span data-i18n="oClickType">Type de clic</span><select id="oClickType"><option value="soft" data-i18n="ckSoft">Doux</option><option value="chess" data-i18n="ckChess">Pendule d'échecs</option></select></label>
+    <label class="row"><span data-i18n="oClickType">Type de clic</span><select id="oClickType"><option value="soft" data-i18n="ckSoft">Doux</option><option value="push" data-i18n="ckPush">Poussoir</option><option value="wood" data-i18n="ckWood">Bloc de bois</option></select></label>
     <label class="row"><span data-i18n="oWarn">Bips dans les dernières secondes</span><select id="oWarn"><option value="0" data-i18n="wOff">Désactivé</option><option value="10" data-i18n="w10">10 dernières s</option><option value="15" data-i18n="w15">15 dernières s</option></select></label>
+    <label class="row"><span data-i18n="oWarnType">Son des bips</span><select id="oWarnType"><option value="tic" data-i18n="wtTic">Tic d'horloge</option><option value="dig" data-i18n="wtDig">Numérique</option><option value="wood" data-i18n="wtWood">Bois</option></select></label>
+    <label class="row"><span data-i18n="oFlash">Clignotement rouge dans les dernières secondes</span><select id="oFlash"><option value="0" data-i18n="wOff">Désactivé</option><option value="10" data-i18n="w10">10 dernières s</option><option value="15" data-i18n="w15">15 dernières s</option></select></label>
     <label class="row"><span data-i18n="oTenths">Dixièmes de seconde sur le délai</span><input type="checkbox" id="oTenths"></label>
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.17-q<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.17-s<br>Created by Valéry Smague 2026</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
 </div></div>
@@ -179,7 +183,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)};
-var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,clickType:"soft",warn:0,wake:true,tenths:false,lang:"fr",mode:"match",moneyMin:15,name0:"Adversaire",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
+var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,clickType:"soft",warn:0,warnType:"dig",flash:0,wake:true,tenths:false,lang:"fr",mode:"match",moneyMin:15,name0:"Adversaire",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
 var cfg=Object.assign({},DEF);
 try{var s=JSON.parse(localStorage.getItem("bgclock")||"{}");Object.assign(cfg,s)}catch(e){}
 if(cfg.lang!=="en")cfg.lang="fr";
@@ -188,13 +192,13 @@ if(cfg.name0==="Opp.")cfg.name0="Adversaire";
 var TX={
 fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",
- nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckChess:"Pendule d'échecs",oWarn:"Bips dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
+ nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
  close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adversaire",defName1:"Moi",title:"BGclock",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
 en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",
- nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckChess:"Chess clock",oWarn:"Beeps in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
+ nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
  close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"New match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
  defName0:"Opponent",defName1:"Me",title:"BGclock",
  total:function(f,m,tp,d){return "Starting time per player: "+f+" ("+m+" × "+tp+"), then the clock runs after a "+d+" s delay on every move."}}
@@ -232,37 +236,31 @@ function beep(t0,freq,dur,vol){
   o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+.02);
 }
 var NB=null;
-function noiseBuf(c){if(!NB){NB=c.createBuffer(1,Math.floor(c.sampleRate*.05),c.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NB}
+function noiseBuf(c){if(!NB){NB=c.createBuffer(1,Math.floor(c.sampleRate*.12),c.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NB}
+function sOsc(c,type,f0,f1,t,dur,vol){
+  var o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur*.8);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+dur);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.03);
+}
+function sNoise(c,freq,q,t,dur,vol){
+  var n=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();
+  n.buffer=noiseBuf(c);fl.type="bandpass";fl.frequency.value=freq;fl.Q.value=q;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+dur);
+  n.connect(fl);fl.connect(g);g.connect(c.destination);n.start(t);n.stop(t+dur+.02);
+}
 function playClick(type){
   var c=audio();if(!c)return;var t=c.currentTime;
-  if(type==="chess"){
-    /* claquement sec de pendule d'échecs : choc bref + toc de bois */
-    var ns=c.createBufferSource();ns.buffer=noiseBuf(c);
-    var bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2300;bp.Q.value=.9;
-    var gn=c.createGain();gn.gain.setValueAtTime(.55,t);gn.gain.exponentialRampToValueAtTime(.001,t+.03);
-    ns.connect(bp);bp.connect(gn);gn.connect(c.destination);ns.start(t);ns.stop(t+.04);
-    var o=c.createOscillator(),g=c.createGain();
-    o.type="triangle";o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(140,t+.05);
-    g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);
-    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.1);
-    var ns2=c.createBufferSource();ns2.buffer=noiseBuf(c);
-    var bp2=c.createBiquadFilter();bp2.type="bandpass";bp2.frequency.value=3200;bp2.Q.value=1.2;
-    var g2=c.createGain();g2.gain.setValueAtTime(.001,t);g2.gain.setValueAtTime(.3,t+.022);g2.gain.exponentialRampToValueAtTime(.001,t+.045);
-    ns2.connect(bp2);bp2.connect(g2);g2.connect(c.destination);ns2.start(t);ns2.stop(t+.06);
-    return;
-  }
-  var o2=c.createOscillator(),g3=c.createGain();
-  o2.type="sine";o2.frequency.setValueAtTime(780,t);o2.frequency.exponentialRampToValueAtTime(380,t+.06);
-  g3.gain.setValueAtTime(.24,t);g3.gain.exponentialRampToValueAtTime(.001,t+.08);
-  o2.connect(g3);g3.connect(c.destination);o2.start(t);o2.stop(t+.1);
+  if(type==="push"){sOsc(c,"square",1300,1000,t,.025,.14);return}
+  if(type==="wood"){sOsc(c,"sine",880,860,t,.13,.4);sOsc(c,"sine",1760,1700,t,.07,.15);return}
+  sOsc(c,"sine",780,380,t,.08,.24);
 }
 function clickSound(){if(!cfg.click)return;playClick(cfg.clickType)}
 function warnBeep(sec){
-  var c=audio();if(!c)return;var t=c.currentTime,last=sec<=5;
-  var o=c.createOscillator(),g=c.createGain();
-  o.type="sine";o.frequency.value=last?1500:1000;
-  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(last?.3:.2,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+(last?.14:.08));
-  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.16);
+  var c=audio();if(!c)return;var t=c.currentTime,l=sec<=5,w=cfg.warnType;
+  if(w==="tic"){sNoise(c,l?1800:3000,1.4,t,.025,.7);sOsc(c,"sine",l?500:900,l?300:700,t,.04,.2)}
+  else if(w==="wood"){sOsc(c,"triangle",l?1200:800,l?1150:760,t,.07,.45);sNoise(c,l?3000:2000,1.5,t,.012,.25)}
+  else sOsc(c,"square",l?1320:880,l?1320:880,t,l?.1:.06,.12);
 }
 function startAlarm(){
   stopAlarm();
@@ -383,7 +381,7 @@ function render(){layoutFix();
     if(G.state==="flag"){ if(G.flagged===i)cls+=" flag"; }
     else if(G.winner===i)cls+=" win";
     else if(G.state==="paused"&&G.active===i)cls+=" paused";
-    else if(G.state==="running"&&G.active===i)cls+=" active";
+    else if(G.state==="running"&&G.active===i)cls+=(cfg.flash>0&&G.delay<=0&&G.t[i]<=cfg.flash*1000)?" low":" active";
     e.h.className=cls;
     e.time.textContent=fmt(G.t[i]);
     var showDelay=(G.state==="running"||G.state==="paused")&&G.active===i&&G.D>0&&G.delay>0;
@@ -465,7 +463,7 @@ function refreshSetup(skip){
   document.querySelectorAll("#cMode .chip").forEach(function(c){c.classList.toggle("on",c.dataset.m===cfg.mode)});
   var tot=cfg.match*cfg.tpp;
   $("#total").textContent=mo?t("totalMoney")(fmt(cfg.moneyMin*60000),cfg.delay):t("total")(fmt(tot*1000),cfg.match,sec(cfg.tpp),cfg.delay);
-  $("#oSound").checked=cfg.sound;$("#oVibe").checked=cfg.vibe;$("#oClick").checked=cfg.click;$("#oWake").checked=cfg.wake;$("#oTenths").checked=cfg.tenths;$("#oClickType").value=cfg.clickType;$("#oWarn").value=String(cfg.warn);
+  $("#oSound").checked=cfg.sound;$("#oVibe").checked=cfg.vibe;$("#oClick").checked=cfg.click;$("#oWake").checked=cfg.wake;$("#oTenths").checked=cfg.tenths;$("#oClickType").value=cfg.clickType;if($("#oClickType").value!==cfg.clickType)$("#oClickType").value="soft";$("#oWarnType").value=cfg.warnType;if($("#oWarnType").value!==cfg.warnType)$("#oWarnType").value="dig";$("#oWarn").value=String(cfg.warn);$("#oFlash").value=String(cfg.flash);
 }
 chips("#cMatch",[1,3,5,7,9,11,13,15,17,21],"match",String,"points");
 chips("#cTpp",[30,60,90,120,180],"tpp",sec,"s");
@@ -473,6 +471,8 @@ chips("#cMoney",[5,10,15,20,30,45,60],"moneyMin",function(v){return v+" min"},"m
 chips("#cDelay",[0,5,10,12,15],"delay",function(v){return v+" s"},"s");
 document.querySelectorAll("#cMode .chip").forEach(function(c){c.addEventListener("click",function(){cfg.mode=c.dataset.m;save();refreshSetup()})});
 $("#oClickType").addEventListener("change",function(){cfg.clickType=this.value;save();audio();playClick(cfg.clickType)});
+$("#oFlash").addEventListener("change",function(){cfg.flash=parseInt(this.value,10)||0;save();render()});
+$("#oWarnType").addEventListener("change",function(){cfg.warnType=this.value;save();audio();warnBeep(10);setTimeout(function(){warnBeep(3)},500)});
 $("#oWarn").addEventListener("change",function(){cfg.warn=parseInt(this.value,10)||0;save();if(cfg.warn){audio();warnBeep(cfg.warn);setTimeout(function(){warnBeep(3)},500)}});
 [["#oSound","sound"],["#oVibe","vibe"],["#oClick","click"],["#oWake","wake"],["#oTenths","tenths"]].forEach(function(p){
   $(p[0]).addEventListener("change",function(){cfg[p[1]]=this.checked;save();render();if(p[1]==="sound"&&this.checked){audio();beep(0,880,.15,.3)}});
