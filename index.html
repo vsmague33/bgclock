@@ -23,6 +23,8 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 #app{--hc:288px;--ic:24px;--bh:80px;--sw:clamp(100px,27vw,112px);--bw:58px;position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:640px;margin:0 auto}
 #main{flex:1;min-height:0;display:flex;flex-direction:column;container-type:inline-size}
 </style>
+<script data-goatcounter="https://bgclock.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div id="app"><div id="main">
@@ -55,6 +57,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 #bar .big{font-size:15px;font-weight:700;color:#14203a;background:#e9eef9;border-right:1px solid #cfd6e8}
 #bar .big svg{width:34px;height:34px;stroke-width:2.2;margin-bottom:3px}
 #bar .big:active{background:#cdd8f2}
+.ver+.ver{margin-top:4px}
 .ver{margin-top:12px;text-align:center;font-size:11px;color:#8a93ad}
 .rbtn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:block;text-align:center;margin-top:12px;padding:11px;border-radius:10px;background:#fde4e4;color:#8a1f1f;font-weight:600;font-size:15px}
 .rbtn.confirm{background:#d33;color:#fff}
@@ -174,7 +177,8 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.17-s<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.17-u<br>Created by Valéry Smague 2026</div>
+    <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
 </div></div>
@@ -192,13 +196,13 @@ if(cfg.name0==="Opp.")cfg.name0="Adversaire";
 var TX={
 fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",
- nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
+ nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",stats:"Cette application compte anonymement le nombre d'ouvertures (GoatCounter), sans cookies ni données personnelles.",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
  close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adversaire",defName1:"Moi",title:"BGclock",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
 en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",
- nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
+ nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",stats:"This app anonymously counts how many times it is opened (GoatCounter), with no cookies and no personal data.",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
  close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"New match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
  defName0:"Opponent",defName1:"Me",title:"BGclock",
  total:function(f,m,tp,d){return "Starting time per player: "+f+" ("+m+" × "+tp+"), then the clock runs after a "+d+" s delay on every move."}}
@@ -294,6 +298,10 @@ function tap(i){
     audio();wake();
     G.active=1-i;G.delay=G.D;G.state="running";G.last=n;G.lastSwitch=n;clickSound();render();return;
   }
+  if(G.state==="paused"&&i===G.active){
+    if(n-(G.pausedAt||0)<500)return;
+    pause();G.lastSwitch=n;return;
+  }
   if(G.state==="running"&&i===G.active){
     if(n-G.lastSwitch<250)return;
     tick();if(G.state!=="running")return;
@@ -314,7 +322,7 @@ function tick(){
   }
 }
 function pause(){
-  if(G.state==="running"){tick();if(G.state==="running"){G.state="paused"}}
+  if(G.state==="running"){tick();if(G.state==="running"){G.state="paused";G.pausedAt=now()}}
   else if(G.state==="paused"){G.state="running";G.last=now();wake()}
   render();
 }
