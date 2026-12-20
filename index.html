@@ -85,6 +85,21 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .cell.mid .rot{width:80px}
 @media (max-height:700px){.time{font-size:min(28vw,128px,13vh)}.delay{font-size:min(9vw,40px,6vh);margin-top:.35em}.inner{padding-top:calc((var(--hc) - var(--bh))/2 - 24px) !important}}
 @media (max-height:480px){.inner{padding-top:0 !important}.time{font-size:min(28vw,128px,17vh)}.delay{font-size:min(9vw,40px,7vh);margin-top:.15em}}
+.cell.mid{background:#e8ecf8 !important}.cell.mid,.cell.mid *{color:#1b2340 !important}
+html[data-ss=yellow] .cell:not(.mid){background:#000 !important}html[data-ss=yellow] .cell:not(.mid),html[data-ss=yellow] .cell:not(.mid) *{color:#ffd400 !important}
+html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=navy] .cell:not(.mid),html[data-ss=navy] .cell:not(.mid) *{color:#fff !important}
+#sheet{position:fixed;inset:0;background:rgba(10,18,40,.7);display:none;align-items:center;justify-content:center;z-index:11;padding:12px}
+#sheet.open{display:flex}
+#sp{background:var(--panel);color:#14203a;border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:96dvh;overflow:auto}
+#sp h2{margin:0 0 2px;font-size:20px}.ssub{color:#6b7694;font-size:13px;margin-bottom:12px}
+#stb{width:100%;border-collapse:collapse;font-size:16px}
+#stb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#8a93ad;font-weight:600;padding:4px 2px;text-align:center;border-bottom:2px solid #b9c3e0;position:sticky;top:-18px;background:var(--panel)}
+#stb td{padding:9px 2px;text-align:center;border-bottom:1px solid #e1e6f3}
+#stb .sc{width:30%;font-size:22px;font-weight:800}#stb td.lo{font-weight:500;color:#8a93ad}#stb th.sc{font-size:13px;font-weight:700}#stb .v{border-left:2px solid #14203a}
+#stb .r{color:#46557d;font-size:14px}#stb .pts{width:16%;font-weight:700}#stb .du{width:24%;font-variant-numeric:tabular-nums}
+#stb tr.tot td{border-bottom:0;border-top:2px solid #b9c3e0;font-size:14px;color:#46557d;font-weight:600;padding-top:10px}
+#sclose{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;text-align:center;padding:13px;border-radius:12px;font-weight:600;background:#e8ecf7;margin-top:14px}
+.cell.mid{cursor:pointer !important}#strip.money .cell.mid{cursor:default !important}
 .matchn{font-size:54px;font-weight:800;color:#4b505c;line-height:.82;margin-left:4px}
 </style>
 
@@ -124,11 +139,12 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px}
 .row input{width:22px;height:22px}
 .row select{font-size:15px;padding:6px 8px;border:1px solid #b9c3e0;border-radius:10px;background:#fff;color:inherit;max-width:55%}
-.actions{display:flex;gap:8px;margin-top:16px}
+.actions{display:flex;gap:8px;margin:16px -18px -18px;padding:12px 18px 18px;position:sticky;bottom:-18px;background:var(--panel);box-shadow:0 -8px 10px -8px rgba(20,32,58,.25);border-radius:0 0 18px 18px}
 .actions button{all:unset;cursor:pointer;flex:1;text-align:center;padding:13px;border-radius:12px;font-weight:600}
 #go{background:#34b38f;color:#06281e}
 #go.confirm{background:#d33;color:#fff}
 #close{background:#e8ecf7}
+.sh{margin:14px 0 4px;font-weight:600;font-size:13px;color:#8a93ad;text-transform:uppercase;letter-spacing:.04em}
 .tabs{display:flex;gap:6px;margin-bottom:6px}
 .tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 4px;border-radius:10px;background:#e8ecf7;font-size:14px;font-weight:600}
 .tab.on{background:#3a52c9;color:#fff}
@@ -140,6 +156,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 #cdef{all:unset;cursor:pointer;display:block;text-align:center;padding:10px;border-radius:10px;background:#e8ecf7;margin-top:8px}
 #fs,#manual{background:#e8ecf7;color:inherit;text-decoration:none;margin-top:6px;display:block;text-align:center;padding:10px;border-radius:10px;cursor:pointer}
 </style>
+<div id="sheet"><div id="sp"><h2 data-i18n="sheet">Feuille de score</h2><div class="ssub" id="ssub"></div><table id="stb"></table><button id="sclose" data-i18n="close">Fermer</button></div></div>
 <div id="setup"><div id="panel">
   <div class="hd"><h2 data-i18n="settings">Réglages</h2><div class="lang" id="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div></div>
   <div class="tabs">
@@ -162,22 +179,25 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <label class="crow"><span data-i18n="cFlag">Temps écoulé</span><input type="color" id="kFlag"></label>
     <label class="crow"><span data-i18n="cText">Texte des pendules</span><input type="color" id="kText"></label>
     <button id="cdef" data-i18n="cdef">Couleurs par défaut</button>
-  </div>
-  <div class="pane" id="pParams">
-    <label class="prow"><span data-i18n="nBottom">Joueur du bas</span><input type="text" id="nBottom" maxlength="14" placeholder="Moi"></label>
-    <label class="prow"><span data-i18n="nTop">Joueur du haut</span><input type="text" id="nTop" maxlength="14" placeholder="Adversaire"></label>
+    <div class="sh" data-i18n="hScore">Score</div>
+    <label class="row"><span data-i18n="oScore">Style du score</span><select id="oScore"><option value="light" data-i18n="ssLight">Clair</option><option value="yellow" data-i18n="ssYellow">Jaune sur noir</option><option value="navy" data-i18n="ssNavy">Blanc sur bleu nuit</option></select></label>
+    <div class="sh" data-i18n="hSounds">Sons</div>
     <label class="row"><span data-i18n="oSound">Alarme sonore</span><input type="checkbox" id="oSound"></label>
-    <label class="row"><span data-i18n="oVibe">Vibration</span><input type="checkbox" id="oVibe"></label>
     <label class="row"><span data-i18n="oClick">Clic à chaque coup</span><input type="checkbox" id="oClick"></label>
     <label class="row"><span data-i18n="oClickType">Type de clic</span><select id="oClickType"><option value="soft" data-i18n="ckSoft">Doux</option><option value="push" data-i18n="ckPush">Poussoir</option><option value="wood" data-i18n="ckWood">Bloc de bois</option></select></label>
     <label class="row"><span data-i18n="oWarn">Bips dans les dernières secondes</span><select id="oWarn"><option value="0" data-i18n="wOff">Désactivé</option><option value="10" data-i18n="w10">10 dernières s</option><option value="15" data-i18n="w15">15 dernières s</option></select></label>
     <label class="row"><span data-i18n="oWarnType">Son des bips</span><select id="oWarnType"><option value="tic" data-i18n="wtTic">Tic d'horloge</option><option value="dig" data-i18n="wtDig">Numérique</option><option value="wood" data-i18n="wtWood">Bois</option></select></label>
+  </div>
+  <div class="pane" id="pParams">
+    <label class="prow"><span data-i18n="nBottom">Joueur du bas</span><input type="text" id="nBottom" maxlength="14" placeholder="Moi"></label>
+    <label class="prow"><span data-i18n="nTop">Joueur du haut</span><input type="text" id="nTop" maxlength="14" placeholder="Adversaire"></label>
+    <label class="row"><span data-i18n="oVibe">Vibration</span><input type="checkbox" id="oVibe"></label>
     <label class="row"><span data-i18n="oFlash">Clignotement rouge dans les dernières secondes</span><select id="oFlash"><option value="0" data-i18n="wOff">Désactivé</option><option value="10" data-i18n="w10">10 dernières s</option><option value="15" data-i18n="w15">15 dernières s</option></select></label>
     <label class="row"><span data-i18n="oTenths">Dixièmes de seconde sur le délai</span><input type="checkbox" id="oTenths"></label>
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.17-u<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.20-z<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -187,20 +207,20 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)};
-var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,clickType:"soft",warn:0,warnType:"dig",flash:0,wake:true,tenths:false,lang:"fr",mode:"match",moneyMin:15,name0:"Adversaire",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
+var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,clickType:"soft",warn:0,warnType:"dig",flash:0,scoreStyle:"light",wake:true,tenths:false,lang:"fr",mode:"match",moneyMin:15,name0:"Adversaire",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
 var cfg=Object.assign({},DEF);
 try{var s=JSON.parse(localStorage.getItem("bgclock")||"{}");Object.assign(cfg,s)}catch(e){}
 if(cfg.lang!=="en")cfg.lang="fr";
 if(cfg.name1==="Valéry")cfg.name1=(cfg.lang==="en"?"Me":"Moi");
 if(cfg.name0==="Opp.")cfg.name0="Adversaire";
 var TX={
-fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
+fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs et sons",hSounds:"Sons",sheet:"Feuille de score",sheetSub:function(n,g){return "Match en "+n+" · "+g+(g>1?" parties":" partie")},sheetPts:"Pts",sheetDur:"Durée",sheetTot:"Temps de jeu total",sheetEmpty:"Aucune partie terminée",hScore:"Score",oScore:"Style du score",ssLight:"Clair",ssYellow:"Jaune sur noir",ssNavy:"Blanc sur bleu nuit",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",
  nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",stats:"Cette application compte anonymement le nombre d'ouvertures (GoatCounter), sans cookies ni données personnelles.",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
  close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adversaire",defName1:"Moi",title:"BGclock",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
-en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
+en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors & sounds",hSounds:"Sounds",sheet:"Score sheet",sheetSub:function(n,g){return "Match to "+n+" · "+g+(g>1?" games":" game")},sheetPts:"Pts",sheetDur:"Time",sheetTot:"Total playing time",sheetEmpty:"No game finished yet",hScore:"Score",oScore:"Score style",ssLight:"Light",ssYellow:"Yellow on black",ssNavy:"White on navy",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",
  nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",stats:"This app anonymously counts how many times it is opened (GoatCounter), with no cookies and no personal data.",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
  close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"New match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
@@ -211,19 +231,19 @@ function t(k){return (TX[cfg.lang]||TX.fr)[k]}
 function save(){try{localStorage.setItem("bgclock",JSON.stringify(cfg))}catch(e){}}
 
 /* ---------- état ---------- */
-var G={state:"idle",active:null,t:[0,0],delay:0,score:[0,0],flagged:null,winner:null,hist:[],log:[],last:0,lastSwitch:0,N:7,D:12000};
+var G={state:"idle",active:null,t:[0,0],delay:0,score:[0,0],flagged:null,winner:null,hist:[],log:[],ev:[],tot:0,last:0,lastSwitch:0,N:7,D:12000};
 var started=false;
 function startMatch(){
   var fresh=G.state==="idle"&&G.score[0]===0&&G.score[1]===0;
   if(started&&!fresh){
-    G.hist.push({full:true,t:G.t.slice(),active:G.active,delay:G.delay,score:G.score.slice(),log:G.log.slice(),N:G.N,D:G.D,money:G.money});
+    G.hist.push({full:true,t:G.t.slice(),active:G.active,delay:G.delay,score:G.score.slice(),log:G.log.slice(),ev:G.ev.slice(),tot:G.tot,N:G.N,D:G.D,money:G.money});
     if(G.hist.length>50)G.hist.shift();
   }
   started=true;
   var keep=G.hist;
   G.money=cfg.mode==="money";G.N=G.money?9999:cfg.match;G.D=cfg.delay*1000;
   var total=G.money?cfg.moneyMin*60000:cfg.match*cfg.tpp*1000;
-  G.t=[total,total];G.score=[0,0];G.log=[];G.state="idle";G.active=null;G.delay=G.D;
+  G.t=[total,total];G.tot=total*2;G.score=[0,0];G.log=[];G.ev=[];G.state="idle";G.active=null;G.delay=G.D;
   G.flagged=null;G.winner=null;G.hist=keep;stopAlarm();render();
 }
 
@@ -331,7 +351,7 @@ function undo(){
   var h=G.hist.pop();
   stopAlarm();
   G.t=h.t;G.active=h.active;G.delay=h.delay;G.flagged=null;
-  if(h.full){G.score=h.score;G.log=h.log||[];G.N=h.N;G.D=h.D;G.money=!!h.money;}
+  if(h.full){G.score=h.score;G.log=h.log||[];G.ev=h.ev||[];G.tot=h.tot||0;G.N=h.N;G.D=h.D;G.money=!!h.money;}
   G.winner=G.score[0]>=G.N?0:(G.score[1]>=G.N?1:null);
   G.state=(G.active===null)?"idle":"paused";
   render();
@@ -360,8 +380,10 @@ function changeScore(i,d){
   if(G.money)return;
   var v=Math.max(0,Math.min(G.N,G.score[i]+d));
   if(v===G.score[i])return;
+  if(G.state==="running")tick();
   G.score[i]=v;
-  if(d>0)G.log.push(i);else{var k=G.log.lastIndexOf(i);if(k>=0)G.log.splice(k,1)}
+  if(d>0){G.log.push(i);G.ev.push({p:i,c:Math.max(0,G.tot-(G.t[0]+G.t[1])),r:now()})}
+  else{var k=G.log.lastIndexOf(i);if(k>=0)G.log.splice(k,1);for(var q=G.ev.length-1;q>=0;q--){if(G.ev[q].p===i){G.ev.splice(q,1);break}}}
   if(v>=G.N){
     if(G.state==="running")tick();
     G.winner=i;if(G.state==="running")G.state="paused";stopAlarm();
@@ -434,6 +456,29 @@ els.forEach(function(e,i){
   ["pointerleave","pointercancel"].forEach(function(n){e.score.addEventListener(n,function(){clearTimeout(lp);lp=null})});
   e.score.addEventListener("contextmenu",function(ev){ev.preventDefault()});
 });
+function openSheet(){
+  if(G.money)return;
+  var gr=[],cnt=[0,0];
+  G.ev.forEach(function(e){var l=gr[gr.length-1];
+    if(l&&l.p===e.p&&e.c-l.c<6000&&e.r-l.r<6000){l.pts++;l.c=e.c;l.r=e.r;l.n=cnt[e.p]+1}else gr.push({p:e.p,pts:1,c:e.c,r:e.r,n:0});
+    cnt[e.p]++;gr[gr.length-1].n=cnt[e.p];gr[gr.length-1].s=cnt.slice()});
+  $("#ssub").textContent=t("sheetSub")(G.N,gr.length);
+  var tb=$("#stb");tb.innerHTML="";
+  var hr=tb.insertRow();
+  [[1,"sc"],[0,"sc v"]].forEach(function(a){var th=document.createElement("th");th.className=a[1];th.textContent=(cfg["name"+a[0]]||"").slice(0,5);hr.appendChild(th)});
+  [["pts","sheetPts"],["du","sheetDur"]].forEach(function(a){var th=document.createElement("th");th.className=a[0];th.textContent=t(a[1]);hr.appendChild(th)});
+  var pc=0;
+  gr.forEach(function(g){var r=tb.insertRow();
+    for(var side=1;side>=0;side--){var td=r.insertCell();td.className="sc"+(side===0?" v":"");td.textContent=g.s[side];if(g.p!==side)td.classList.add("lo")}
+    var a=r.insertCell();a.className="pts r";a.textContent="+"+g.pts;
+    var d=r.insertCell();d.className="du r";d.textContent=fmt(Math.max(0,g.c-pc));pc=Math.max(pc,g.c)});
+  if(!gr.length){var r=tb.insertRow(),c=r.insertCell();c.colSpan=4;c.className="r";c.textContent=t("sheetEmpty")}
+  else{var r2=tb.insertRow();r2.className="tot";var c1=r2.insertCell();c1.colSpan=3;c1.style.textAlign="left";c1.textContent=t("sheetTot");var c2=r2.insertCell();c2.className="du";c2.textContent=fmt(Math.max(0,G.tot-(G.t[0]+G.t[1])))}
+  $("#sheet").classList.add("open");
+}
+document.querySelector(".cell.mid").addEventListener("click",openSheet);
+$("#sclose").addEventListener("click",function(){$("#sheet").classList.remove("open")});
+$("#sheet").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
 $("#bPause").addEventListener("click",pause);
 $("#bUndo").addEventListener("click",undo);
 $("#bEnd").addEventListener("click",function(){if(G.winner!==null||G.state==="flag")startMatch();else endGame()});
@@ -479,6 +524,9 @@ chips("#cMoney",[5,10,15,20,30,45,60],"moneyMin",function(v){return v+" min"},"m
 chips("#cDelay",[0,5,10,12,15],"delay",function(v){return v+" s"},"s");
 document.querySelectorAll("#cMode .chip").forEach(function(c){c.addEventListener("click",function(){cfg.mode=c.dataset.m;save();refreshSetup()})});
 $("#oClickType").addEventListener("change",function(){cfg.clickType=this.value;save();audio();playClick(cfg.clickType)});
+function applyScoreStyle(){if(["light","yellow","navy"].indexOf(cfg.scoreStyle)<0)cfg.scoreStyle="light";document.documentElement.setAttribute("data-ss",cfg.scoreStyle);var e=$("#oScore");if(e)e.value=cfg.scoreStyle}
+$("#oScore").addEventListener("change",function(){cfg.scoreStyle=this.value;applyScoreStyle();save()});
+applyScoreStyle();
 $("#oFlash").addEventListener("change",function(){cfg.flash=parseInt(this.value,10)||0;save();render()});
 $("#oWarnType").addEventListener("change",function(){cfg.warnType=this.value;save();audio();warnBeep(10);setTimeout(function(){warnBeep(3)},500)});
 $("#oWarn").addEventListener("change",function(){cfg.warn=parseInt(this.value,10)||0;save();if(cfg.warn){audio();warnBeep(cfg.warn);setTimeout(function(){warnBeep(3)},500)}});
@@ -529,7 +577,7 @@ document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener
 var CK=[["kActive","cActive","--active"],["kInactive","cInactive","--inactive"],["kPaused","cPaused","--paused"],["kFlag","cFlag","--flag"],["kText","cText","--text"]];
 function applyColors(){CK.forEach(function(c){document.documentElement.style.setProperty(c[2],cfg[c[1]]);var e=document.getElementById(c[0]);if(e)e.value=cfg[c[1]]})}
 CK.forEach(function(c){document.getElementById(c[0]).addEventListener("input",function(){cfg[c[1]]=this.value;applyColors();save()})});
-$("#cdef").addEventListener("click",function(){["cActive","cInactive","cPaused","cFlag","cText"].forEach(function(k){cfg[k]=DEF[k]});applyColors();save()});
+$("#cdef").addEventListener("click",function(){cfg.scoreStyle="light";applyScoreStyle();["cActive","cInactive","cPaused","cFlag","cText"].forEach(function(k){cfg[k]=DEF[k]});applyColors();save()});
 document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
   document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===t)});
   document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id===t.dataset.p)});
