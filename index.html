@@ -199,7 +199,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.20-aa<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.20-ab<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -238,14 +238,14 @@ var started=false;
 function startMatch(){
   var fresh=G.state==="idle"&&G.score[0]===0&&G.score[1]===0;
   if(started&&!fresh){
-    G.hist.push({full:true,t:G.t.slice(),active:G.active,delay:G.delay,score:G.score.slice(),log:G.log.slice(),ev:G.ev.slice(),tot:G.tot,N:G.N,D:G.D,money:G.money});
+    G.hist.push({full:true,t:G.t.slice(),active:G.active,delay:G.delay,score:G.score.slice(),log:G.log.slice(),ev:G.ev.slice(),tot:G.tot,play:G.play||0,N:G.N,D:G.D,money:G.money});
     if(G.hist.length>50)G.hist.shift();
   }
   started=true;
   var keep=G.hist;
   G.money=cfg.mode==="money";G.N=G.money?9999:cfg.match;G.D=cfg.delay*1000;
   var total=G.money?cfg.moneyMin*60000:cfg.match*cfg.tpp*1000;
-  G.t=[total,total];G.tot=total*2;G.score=[0,0];G.log=[];G.ev=[];G.state="idle";G.active=null;G.delay=G.D;
+  G.t=[total,total];G.tot=total*2;G.play=0;G.score=[0,0];G.log=[];G.ev=[];G.state="idle";G.active=null;G.delay=G.D;
   G.flagged=null;G.winner=null;G.hist=keep;stopAlarm();render();
 }
 
@@ -333,7 +333,7 @@ function tap(i){
 }
 function tick(){
   if(G.state!=="running")return;
-  var n=now(),dt=n-G.last;G.last=n;
+  var n=now(),dt=n-G.last;G.last=n;G.play=(G.play||0)+dt;
   if(G.delay>0){
     if(dt<=G.delay){G.delay-=dt;dt=0}else{dt-=G.delay;G.delay=0}
   }
@@ -353,7 +353,7 @@ function undo(){
   var h=G.hist.pop();
   stopAlarm();
   G.t=h.t;G.active=h.active;G.delay=h.delay;G.flagged=null;
-  if(h.full){G.score=h.score;G.log=h.log||[];G.ev=h.ev||[];G.tot=h.tot||0;G.N=h.N;G.D=h.D;G.money=!!h.money;}
+  if(h.full){G.score=h.score;G.log=h.log||[];G.ev=h.ev||[];G.tot=h.tot||0;G.play=h.play||0;G.N=h.N;G.D=h.D;G.money=!!h.money;}
   G.winner=G.score[0]>=G.N?0:(G.score[1]>=G.N?1:null);
   G.state=(G.active===null)?"idle":"paused";
   render();
@@ -384,7 +384,7 @@ function changeScore(i,d){
   if(v===G.score[i])return;
   if(G.state==="running")tick();
   G.score[i]=v;
-  if(d>0){G.log.push(i);G.ev.push({p:i,c:Math.max(0,G.tot-(G.t[0]+G.t[1])),r:now()})}
+  if(d>0){G.log.push(i);G.ev.push({p:i,c:G.play||0,r:now()})}
   else{var k=G.log.lastIndexOf(i);if(k>=0)G.log.splice(k,1);for(var q=G.ev.length-1;q>=0;q--){if(G.ev[q].p===i){G.ev.splice(q,1);break}}}
   if(v>=G.N){
     if(G.state==="running")tick();
@@ -473,9 +473,9 @@ function openSheet(){
   gr.forEach(function(g){var r=tb.insertRow();
     for(var side=1;side>=0;side--){var td=r.insertCell();td.className="sc"+(side===0?" v":"");td.textContent=g.s[side];if(g.p!==side)td.classList.add("lo")}
     var a=r.insertCell();a.className="pts r";a.textContent="+"+g.pts;
-    var d=r.insertCell();d.className="du r";d.textContent=fmt(Math.max(0,g.c-pc));pc=Math.max(pc,g.c)});
+    var d=r.insertCell();d.className="du r";d.textContent=fmt(Math.round(Math.max(0,g.c-pc)/1000)*1000);pc=Math.max(pc,g.c)});
   if(!gr.length){var r=tb.insertRow(),c=r.insertCell();c.colSpan=4;c.className="r";c.textContent=t("sheetEmpty")}
-  else{var r2=tb.insertRow();r2.className="tot";var c1=r2.insertCell();c1.colSpan=3;c1.style.textAlign="left";c1.textContent=t("sheetTot");var c2=r2.insertCell();c2.className="du";c2.textContent=fmt(Math.max(0,G.tot-(G.t[0]+G.t[1])))}
+  else{var r2=tb.insertRow();r2.className="tot";var c1=r2.insertCell();c1.colSpan=3;c1.style.textAlign="left";c1.textContent=t("sheetTot");var c2=r2.insertCell();c2.className="du";c2.textContent=fmt(Math.round((G.play||0)/1000)*1000)}
   $("#sheet").classList.add("open");
 }
 document.querySelector(".cell.mid").addEventListener("click",openSheet);
