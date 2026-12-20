@@ -104,11 +104,11 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
 .ebtn{display:flex;gap:8px;margin:14px -16px -16px;padding:10px 16px 16px;position:sticky;bottom:-16px;background:var(--panel)}
 .ebtn button{all:unset;cursor:pointer;flex:1;text-align:center;padding:12px;border-radius:12px;font-weight:600;background:#e8ecf7}
 .ebtn button.p{background:#1b2340;color:#fff}
-#eSheet{all:unset;cursor:pointer;display:block;text-align:center;margin-top:8px;font-size:13px;color:#46557d;text-decoration:underline;width:100%}
+
 #wText{margin:8px 0 4px;font-size:15px;line-height:1.4}
 .lab2{font-size:11px;color:#8a93ad;font-weight:600}
-@media(max-height:460px){#ep,#wp{padding:10px}.seg{gap:4px}.seg button,#eType button,#eCube button{padding:7px 4px;font-size:14px}.elab{margin:7px 0 3px}#eTot{margin-top:8px;padding:6px}.ebtn{margin:8px -10px -10px;padding:8px 10px 10px;bottom:-10px}#ep h2{display:none}#ep .seg button,#eType button,#eCube button{padding:5px 4px;font-size:13px}#eTot{margin-top:6px;padding:5px;font-size:14px}#eSheet{margin-top:3px;font-size:12px}.ebtn button{padding:8px}.ebtn{margin-top:6px}#eAway{font-size:12px}}
-#sheet{position:fixed;inset:0;background:rgba(10,18,40,.7);display:none;align-items:center;justify-content:center;z-index:11;padding:12px}
+@media(max-height:460px){#ep,#wp{padding:10px}.seg{gap:4px}.seg button,#eType button,#eCube button{padding:7px 4px;font-size:14px}.elab{margin:7px 0 3px}#eTot{margin-top:8px;padding:6px}.ebtn{margin:8px -10px -10px;padding:8px 10px 10px;bottom:-10px}#ep h2{display:none}#ep .seg button,#eType button,#eCube button{padding:5px 4px;font-size:13px}#eTot{margin-top:6px;padding:5px;font-size:14px}.ebtn button{padding:8px}.ebtn{margin-top:6px}#eAway{font-size:12px}}
+#sheet{position:fixed;inset:0;background:rgba(10,18,40,.7);display:none;align-items:center;justify-content:center;z-index:13;padding:12px}
 #sheet.open{display:flex}
 #sp{background:var(--panel);color:#14203a;border-radius:18px;padding:18px;width:100%;max-width:340px;max-height:96dvh;overflow:auto}
 #sp h2{margin:0 0 2px;font-size:20px}.ssub{color:#6b7694;font-size:13px;margin-bottom:12px}
@@ -179,8 +179,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
 <div id="entry"><div id="ep"><h2 data-i18n="eTitle">Partie gagnée par</h2><div class="seg" id="eWho"></div><div class="ssub" id="eAway" style="margin:6px 0 0"></div>
 <div class="ecols"><div class="ecol"><div class="elab" data-i18n="eType">Type de partie</div><div class="seg" id="eType"></div></div>
 <div class="ecol er" id="eCubeBox"><div class="elab" data-i18n="eCube">Cube</div><div class="seg" id="eCube"></div><div id="eCr"></div></div></div>
-<div id="eTot"></div><button id="eSheet" data-i18n="eSheet">Feuille de score</button>
-<div class="ebtn"><button id="eCancel" data-i18n="eCancel">Annuler</button><button id="eOk" class="p" data-i18n="eOk">Valider</button></div></div></div>
+<div id="eTot"></div><div class="ebtn"><button id="eCancel" data-i18n="eCancel">Annuler</button><button id="eOk" class="p" data-i18n="eOk">Valider</button></div></div></div>
 <div id="warn"><div id="wp"><h2 data-i18n="wTitle">Score à vérifier</h2><div id="wText"></div><div class="ebtn" style="position:static;margin:12px 0 0;padding:0"><button id="wFix" data-i18n="wFix">Corriger</button><button id="wOk" class="p" data-i18n="wOk">C'est bon</button></div></div></div>
 <div id="sheet"><div id="sp"><h2 data-i18n="sheet">Feuille de score</h2><div class="ssub" id="ssub"></div><table id="stb"></table><button id="sclose" data-i18n="close">Fermer</button></div></div>
 <div id="setup"><div id="panel">
@@ -224,7 +223,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.21-c<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.21-e<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -581,7 +580,6 @@ $("#eOk").addEventListener("click",function(){
   var p=E.m*E.c,lab=(E.m===1?"":(E.m===2?"G":"B"))+(E.c>1?(E.m===1?"×":"×")+E.c:"");
   $("#entry").classList.remove("open");addGame(E.w,p,lab);
 });
-$("#eSheet").addEventListener("click",function(){$("#entry").classList.remove("open");openSheet()});
 $("#wFix").addEventListener("click",function(){warnFn=null;$("#warn").classList.remove("open")});
 $("#wOk").addEventListener("click",function(){
   var r=G.run||0;G.ev.forEach(function(e){if(e.k===r&&e.p===warnBadP&&!e.d)e.q=1});
