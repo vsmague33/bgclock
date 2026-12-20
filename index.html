@@ -92,7 +92,7 @@ html[data-ss=red] .cell:not(.mid){background:#c62828 !important}html[data-ss=red
 html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=navy] .cell:not(.mid),html[data-ss=navy] .cell:not(.mid) *{color:#fff !important}
 #sheet{position:fixed;inset:0;background:rgba(10,18,40,.7);display:none;align-items:center;justify-content:center;z-index:11;padding:12px}
 #sheet.open{display:flex}
-#sp{background:var(--panel);color:#14203a;border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:96dvh;overflow:auto}
+#sp{background:var(--panel);color:#14203a;border-radius:18px;padding:18px;width:100%;max-width:340px;max-height:96dvh;overflow:auto}
 #sp h2{margin:0 0 2px;font-size:20px}.ssub{color:#6b7694;font-size:13px;margin-bottom:12px}
 #stb{width:100%;border-collapse:collapse;font-size:16px}
 #stb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#8a93ad;font-weight:600;padding:4px 2px;text-align:center;border-bottom:2px solid #b9c3e0;position:sticky;top:-18px;background:var(--panel)}
@@ -199,7 +199,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.20-ac<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.20-ad<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -467,7 +467,7 @@ function openSheet(){
   $("#ssub").textContent=t("sheetSub")(G.N,gr.length);
   var tb=$("#stb");tb.innerHTML="";
   var hr=tb.insertRow();
-  [[1,"sc"],[0,"sc v"]].forEach(function(a){var th=document.createElement("th");th.className=a[1];th.textContent=(cfg["name"+a[0]]||"").slice(0,5);hr.appendChild(th)});
+  [[1,"sc"],[0,"sc v"]].forEach(function(a){var th=document.createElement("th");th.className=a[1];th.textContent=(cfg["name"+a[0]]||"").slice(0,7);hr.appendChild(th)});
   [["pts","sheetPts"],["du","sheetDur"]].forEach(function(a){var th=document.createElement("th");th.className=a[0];th.textContent=t(a[1]);hr.appendChild(th)});
   var pc=0;
   gr.forEach(function(g){var r=tb.insertRow();
