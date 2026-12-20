@@ -87,6 +87,8 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 @media (max-height:480px){.inner{padding-top:0 !important}.time{font-size:min(28vw,128px,17vh)}.delay{font-size:min(9vw,40px,7vh);margin-top:.15em}}
 .cell.mid{background:#e8ecf8 !important}.cell.mid,.cell.mid *{color:#1b2340 !important}
 html[data-ss=yellow] .cell:not(.mid){background:#000 !important}html[data-ss=yellow] .cell:not(.mid),html[data-ss=yellow] .cell:not(.mid) *{color:#ffd400 !important}
+html[data-ss=blackyellow] .cell:not(.mid){background:#ffd400 !important}html[data-ss=blackyellow] .cell:not(.mid),html[data-ss=blackyellow] .cell:not(.mid) *{color:#111 !important}
+html[data-ss=red] .cell:not(.mid){background:#c62828 !important}html[data-ss=red] .cell:not(.mid),html[data-ss=red] .cell:not(.mid) *{color:#fff !important}
 html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=navy] .cell:not(.mid),html[data-ss=navy] .cell:not(.mid) *{color:#fff !important}
 #sheet{position:fixed;inset:0;background:rgba(10,18,40,.7);display:none;align-items:center;justify-content:center;z-index:11;padding:12px}
 #sheet.open{display:flex}
@@ -180,7 +182,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
     <label class="crow"><span data-i18n="cText">Texte des pendules</span><input type="color" id="kText"></label>
     <button id="cdef" data-i18n="cdef">Couleurs par défaut</button>
     <div class="sh" data-i18n="hScore">Score</div>
-    <label class="row"><span data-i18n="oScore">Style du score</span><select id="oScore"><option value="light" data-i18n="ssLight">Clair</option><option value="yellow" data-i18n="ssYellow">Jaune sur noir</option><option value="navy" data-i18n="ssNavy">Blanc sur bleu nuit</option></select></label>
+    <label class="row"><span data-i18n="oScore">Style du score</span><select id="oScore"><option value="light" data-i18n="ssLight">Clair</option><option value="yellow" data-i18n="ssYellow">Jaune sur noir</option><option value="blackyellow" data-i18n="ssBY">Noir sur jaune</option><option value="red" data-i18n="ssRed">Blanc sur rouge</option><option value="navy" data-i18n="ssNavy">Blanc sur bleu nuit</option></select></label>
     <div class="sh" data-i18n="hSounds">Sons</div>
     <label class="row"><span data-i18n="oSound">Alarme sonore</span><input type="checkbox" id="oSound"></label>
     <label class="row"><span data-i18n="oClick">Clic à chaque coup</span><input type="checkbox" id="oClick"></label>
@@ -197,7 +199,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.20-z<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.20-aa<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -214,13 +216,13 @@ if(cfg.lang!=="en")cfg.lang="fr";
 if(cfg.name1==="Valéry")cfg.name1=(cfg.lang==="en"?"Me":"Moi");
 if(cfg.name0==="Opp.")cfg.name0="Adversaire";
 var TX={
-fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs et sons",hSounds:"Sons",sheet:"Feuille de score",sheetSub:function(n,g){return "Match en "+n+" · "+g+(g>1?" parties":" partie")},sheetPts:"Pts",sheetDur:"Durée",sheetTot:"Temps de jeu total",sheetEmpty:"Aucune partie terminée",hScore:"Score",oScore:"Style du score",ssLight:"Clair",ssYellow:"Jaune sur noir",ssNavy:"Blanc sur bleu nuit",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
+fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs et sons",hSounds:"Sons",sheet:"Feuille de score",sheetSub:function(n,g){return "Match en "+n+" · "+g+(g>1?" parties":" partie")},sheetPts:"Pts",sheetDur:"Durée",sheetTot:"Temps de jeu total",sheetEmpty:"Aucune partie terminée",hScore:"Score",oScore:"Style du score",ssLight:"Clair",ssYellow:"Jaune sur noir",ssNavy:"Blanc sur bleu nuit",ssBY:"Noir sur jaune",ssRed:"Blanc sur rouge",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",
  nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",stats:"Cette application compte anonymement le nombre d'ouvertures (GoatCounter), sans cookies ni données personnelles.",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
  close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adversaire",defName1:"Moi",title:"BGclock",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
-en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors & sounds",hSounds:"Sounds",sheet:"Score sheet",sheetSub:function(n,g){return "Match to "+n+" · "+g+(g>1?" games":" game")},sheetPts:"Pts",sheetDur:"Time",sheetTot:"Total playing time",sheetEmpty:"No game finished yet",hScore:"Score",oScore:"Score style",ssLight:"Light",ssYellow:"Yellow on black",ssNavy:"White on navy",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
+en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors & sounds",hSounds:"Sounds",sheet:"Score sheet",sheetSub:function(n,g){return "Match to "+n+" · "+g+(g>1?" games":" game")},sheetPts:"Pts",sheetDur:"Time",sheetTot:"Total playing time",sheetEmpty:"No game finished yet",hScore:"Score",oScore:"Score style",ssLight:"Light",ssYellow:"Yellow on black",ssNavy:"White on navy",ssBY:"Black on yellow",ssRed:"White on red",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",
  nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",stats:"This app anonymously counts how many times it is opened (GoatCounter), with no cookies and no personal data.",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
  close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"New match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
@@ -524,7 +526,7 @@ chips("#cMoney",[5,10,15,20,30,45,60],"moneyMin",function(v){return v+" min"},"m
 chips("#cDelay",[0,5,10,12,15],"delay",function(v){return v+" s"},"s");
 document.querySelectorAll("#cMode .chip").forEach(function(c){c.addEventListener("click",function(){cfg.mode=c.dataset.m;save();refreshSetup()})});
 $("#oClickType").addEventListener("change",function(){cfg.clickType=this.value;save();audio();playClick(cfg.clickType)});
-function applyScoreStyle(){if(["light","yellow","navy"].indexOf(cfg.scoreStyle)<0)cfg.scoreStyle="light";document.documentElement.setAttribute("data-ss",cfg.scoreStyle);var e=$("#oScore");if(e)e.value=cfg.scoreStyle}
+function applyScoreStyle(){if(["light","yellow","blackyellow","red","navy"].indexOf(cfg.scoreStyle)<0)cfg.scoreStyle="light";document.documentElement.setAttribute("data-ss",cfg.scoreStyle);var e=$("#oScore");if(e)e.value=cfg.scoreStyle}
 $("#oScore").addEventListener("change",function(){cfg.scoreStyle=this.value;applyScoreStyle();save()});
 applyScoreStyle();
 $("#oFlash").addEventListener("change",function(){cfg.flash=parseInt(this.value,10)||0;save();render()});
