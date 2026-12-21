@@ -90,10 +90,10 @@ html[data-ss=yellow] .cell:not(.mid){background:#000 !important}html[data-ss=yel
 html[data-ss=blackyellow] .cell:not(.mid){background:#ffd400 !important}html[data-ss=blackyellow] .cell:not(.mid),html[data-ss=blackyellow] .cell:not(.mid) *{color:#111 !important}
 html[data-ss=red] .cell:not(.mid){background:#c62828 !important}html[data-ss=red] .cell:not(.mid),html[data-ss=red] .cell:not(.mid) *{color:#fff !important}
 html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=navy] .cell:not(.mid),html[data-ss=navy] .cell:not(.mid) *{color:#fff !important}
-#entry,#warn{position:fixed;inset:0;background:rgba(10,18,40,.7);display:none;align-items:center;justify-content:center;z-index:12;padding:12px}
-#entry.open,#warn.open{display:flex}
-#ep,#wp{background:var(--panel);color:#14203a;border-radius:18px;padding:16px;width:100%;max-width:340px;max-height:96dvh;overflow:auto}
-#ep h2,#wp h2{margin:0 0 4px;font-size:19px}
+#entry,#warn,#cnew{position:fixed;inset:0;background:rgba(10,18,40,.7);display:none;align-items:center;justify-content:center;z-index:12;padding:12px}
+#entry.open,#warn.open,#cnew.open{display:flex}
+#ep,#wp,#cp{background:var(--panel);color:#14203a;border-radius:18px;padding:16px;width:100%;max-width:340px;max-height:96dvh;overflow:auto}
+#ep h2,#wp h2,#cp h2{margin:0 0 4px;font-size:19px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{all:unset;cursor:pointer;flex:1 1 56px;box-sizing:border-box;text-align:center;padding:11px 6px;border-radius:12px;background:#e8ecf7;font-weight:600;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ecols{display:flex;gap:10px}.ecol{flex:1;min-width:0}.ecol.er{flex:0 0 42%}#eType{flex-direction:column;flex-wrap:nowrap}#eType button{flex:none;padding:10px 4px}#eCube{display:grid;grid-template-columns:1fr 1fr}#eCube button{flex:none;padding:10px 4px}
@@ -105,9 +105,11 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
 .ebtn button{all:unset;cursor:pointer;flex:1;text-align:center;padding:12px;border-radius:12px;font-weight:600;background:#e8ecf7}
 .ebtn button.p{background:#1b2340;color:#fff}
 
+#cnText{margin:8px 0 4px;font-size:15px;line-height:1.4}
+#bPrev{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;text-align:center;padding:12px;border-radius:12px;font-weight:600;background:#fff3d6;color:#6b4a00;border:1px solid #e8c36a;margin-top:12px}
 #wText{margin:8px 0 4px;font-size:15px;line-height:1.4}
 .lab2{font-size:11px;color:#8a93ad;font-weight:600}
-@media(max-height:460px){#ep,#wp{padding:10px}.seg{gap:4px}.seg button,#eType button,#eCube button{padding:7px 4px;font-size:14px}.elab{margin:7px 0 3px}#eTot{margin-top:8px;padding:6px}.ebtn{margin:8px -10px -10px;padding:8px 10px 10px;bottom:-10px}#ep h2{display:none}#ep .seg button,#eType button,#eCube button{padding:5px 4px;font-size:13px}#eTot{margin-top:6px;padding:5px;font-size:14px}.ebtn button{padding:8px}.ebtn{margin-top:6px}#eAway{font-size:12px}}
+@media(max-height:460px){#ep,#wp,#cp{padding:10px}.seg{gap:4px}.seg button,#eType button,#eCube button{padding:7px 4px;font-size:14px}.elab{margin:7px 0 3px}#eTot{margin-top:8px;padding:6px}.ebtn{margin:8px -10px -10px;padding:8px 10px 10px;bottom:-10px}#ep h2{display:none}#ep .seg button,#eType button,#eCube button{padding:5px 4px;font-size:13px}#eTot{margin-top:6px;padding:5px;font-size:14px}.ebtn button{padding:8px}.ebtn{margin-top:6px}#eAway{font-size:12px}}
 #sheet{position:fixed;inset:0;background:rgba(10,18,40,.7);display:none;align-items:center;justify-content:center;z-index:13;padding:12px}
 #sheet.open{display:flex}
 #sp{background:var(--panel);color:#14203a;border-radius:18px;padding:18px;width:100%;max-width:340px;max-height:96dvh;overflow:auto}
@@ -128,7 +130,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
   <div class="time">00:00</div><div class="delay"><span class="dt"></span></div>
 </div></div>
 
-<div id="bar"><div class="brow"><div class="col"><button id="bUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-i18n="undo">Annuler</span></button><button id="bSet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="settings">Réglages</span></button></div><button id="bPause" class="big"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button><button id="bEnd" class="big"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>Fin partie</span></button></div></div>
+<div id="bar"><div class="brow"><div class="col"><button id="bSet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="settings">Réglages</span></button></div><button id="bPause" class="big"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button><button id="bEnd" class="big"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>Fin partie</span></button></div></div>
 
 <div class="half bottom" id="h1"><div class="inner">
   <div class="msg"></div>
@@ -180,6 +182,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
 <div class="ecols"><div class="ecol"><div class="elab" data-i18n="eType">Type de partie</div><div class="seg" id="eType"></div></div>
 <div class="ecol er" id="eCubeBox"><div class="elab" data-i18n="eCube">Cube</div><div class="seg" id="eCube"></div><div id="eCr"></div></div></div>
 <div id="eTot"></div><div class="ebtn"><button id="eCancel" data-i18n="eCancel">Annuler</button><button id="eOk" class="p" data-i18n="eOk">Valider</button></div></div></div>
+<div id="cnew"><div id="cp"><h2 data-i18n="cnTitle">Nouveau match ?</h2><div id="cnText" data-i18n="cnText"></div><div class="ebtn" style="position:static;margin:12px 0 0;padding:0"><button id="cnCancel" data-i18n="eCancel">Annuler</button><button id="cnOk" class="p" data-i18n="cnOk">Nouveau match</button></div></div></div>
 <div id="warn"><div id="wp"><h2 data-i18n="wTitle">Score à vérifier</h2><div id="wText"></div><div class="ebtn" style="position:static;margin:12px 0 0;padding:0"><button id="wFix" data-i18n="wFix">Corriger</button><button id="wOk" class="p" data-i18n="wOk">C'est bon</button></div></div></div>
 <div id="sheet"><div id="sp"><h2 data-i18n="sheet">Feuille de score</h2><div class="ssub" id="ssub"></div><table id="stb"></table><div id="sres" style="margin:12px 0 0;padding:10px;border-radius:12px;background:#e1e6f3;text-align:center;font-weight:700;display:none"></div><div class="ssub" id="sleg" style="margin:8px 0 0;font-size:12px;white-space:pre-line"></div><button id="sclose" data-i18n="close">Fermer</button></div></div>
 <div id="setup"><div id="panel">
@@ -196,6 +199,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
     <div id="gMoney" style="display:none"><h3 data-i18n="moneyTime">Temps par joueur</h3><div class="chips" id="cMoney"></div></div>
     <h3 data-i18n="delay">Temps avant décompte (délai)</h3><div class="chips" id="cDelay"></div>
     <div class="total" id="total" style="display:none"></div>
+  <div id="prevBox" style="display:none"><button id="bPrev" data-i18n="prevBtn">↶ Revenir au match précédent</button><div class="ssub" id="prevHint" data-i18n="prevHint" style="margin:6px 2px 0"></div></div>
   </div>
   <div class="pane" id="pColors">
     <label class="crow"><span data-i18n="cActive">Joueur actif</span><input type="color" id="kActive"></label>
@@ -223,7 +227,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.21-j<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.21-l<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -240,13 +244,13 @@ if(cfg.lang!=="en")cfg.lang="fr";
 if(cfg.name1==="Valéry")cfg.name1=(cfg.lang==="en"?"Me":"Moi");
 if(cfg.name0==="Opp.")cfg.name0="Adversaire";
 var TX={
-fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs et sons",hSounds:"Sons",oDetail:"Saisie détaillée du score",wTitle:"Score à vérifier",wText:function(n,p){return "Vous avez saisi +"+p+" pour "+n+". Cette valeur est inhabituelle (1, 2 ou 3 fois le cube)."},wFix:"Corriger",wOk:"C'est bon",eTitle:"Partie gagnée par",eType:"Type de partie",eSimple:"Simple",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube non jouable en Crawford.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", cube à "+c+" = "+p+(p>1?" points":" point")},eCancel:"Annuler",eOk:"Valider",eSheet:"Feuille de score",sheet:"Feuille de score",sheetSub:function(n,g){return "Match en "+n+" · "+g+(g>1?" parties":" partie")},sheetPts:"Pts",sheetDur:"Durée",sheetWin:function(n,a,b){return "Vainqueur : "+n+" · "+a+" – "+b},sheetWinT:function(n,a,b){return "Vainqueur au temps : "+n+" · score "+a+" – "+b},sheetLeg:"S(imple) / G(ammon) / B(ackgammon)\n×N = cube à N",sheetTot:"Temps de jeu total",sheetEmpty:"Aucune partie terminée",hScore:"Score",oScore:"Style du score",ssLight:"Clair",ssYellow:"Jaune sur noir",ssNavy:"Blanc sur bleu nuit",ssBY:"Noir sur jaune",ssRed:"Blanc sur rouge",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
+fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs et sons",hSounds:"Sons",cnTitle:"Nouveau match ?",cnText:"Le match en cours (score, temps, feuille de score) sera remplacé. Vous pourrez le retrouver avec « Revenir au match précédent » dans les réglages.",cnOk:"Nouveau match",prevBtn:"↶ Revenir au match précédent",prevHint:"Rétablit le match en cours avant le dernier « Nouveau match ».",oDetail:"Saisie détaillée du score",wTitle:"Score à vérifier",wText:function(n,p){return "Vous avez saisi +"+p+" pour "+n+". Cette valeur est inhabituelle (1, 2 ou 3 fois le cube)."},wFix:"Corriger",wOk:"C'est bon",eTitle:"Partie gagnée par",eType:"Type de partie",eSimple:"Simple",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube non jouable en Crawford.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", cube à "+c+" = "+p+(p>1?" points":" point")},eCancel:"Annuler",eOk:"Valider",eSheet:"Feuille de score",sheet:"Feuille de score",sheetSub:function(n,g){return "Match en "+n+" · "+g+(g>1?" parties":" partie")},sheetPts:"Pts",sheetDur:"Durée",sheetWin:function(n,a,b){return "Vainqueur : "+n+" · "+a+" – "+b},sheetWinT:function(n,a,b){return "Vainqueur au temps : "+n+" · score "+a+" – "+b},sheetLeg:"S(imple) / G(ammon) / B(ackgammon)\n×N = cube à N",sheetTot:"Temps de jeu total",sheetEmpty:"Aucune partie terminée",hScore:"Score",oScore:"Style du score",ssLight:"Clair",ssYellow:"Jaune sur noir",ssNavy:"Blanc sur bleu nuit",ssBY:"Noir sur jaune",ssRed:"Blanc sur rouge",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",
  nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",stats:"Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
  close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adversaire",defName1:"Moi",title:"BGclock",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
-en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors & sounds",hSounds:"Sounds",oDetail:"Detailed score entry",wTitle:"Check the score",wText:function(n,p){return "You entered +"+p+" for "+n+". This value is unusual (1, 2 or 3 times the cube)."},wFix:"Fix",wOk:"It's fine",eTitle:"Game won by",eType:"Game type",eSimple:"Single",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube not playable in the Crawford game.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", "+c+" cube"+" = "+p+(p>1?" points":" point")},eCancel:"Cancel",eOk:"Confirm",eSheet:"Score sheet",sheet:"Score sheet",sheetSub:function(n,g){return "Match to "+n+" · "+g+(g>1?" games":" game")},sheetPts:"Pts",sheetDur:"Time",sheetWin:function(n,a,b){return "Winner: "+n+" · "+a+" – "+b},sheetWinT:function(n,a,b){return "Winner on time: "+n+" · score "+a+" – "+b},sheetLeg:"S(ingle) / G(ammon) / B(ackgammon)\n×N = N cube",sheetTot:"Total playing time",sheetEmpty:"No game finished yet",hScore:"Score",oScore:"Score style",ssLight:"Light",ssYellow:"Yellow on black",ssNavy:"White on navy",ssBY:"Black on yellow",ssRed:"White on red",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
+en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors & sounds",hSounds:"Sounds",cnTitle:"New match?",cnText:"The current match (score, time, score sheet) will be replaced. You can get it back with “Back to previous match” in the settings.",cnOk:"New match",prevBtn:"↶ Back to previous match",prevHint:"Restores the match in progress before the last “New match”.",oDetail:"Detailed score entry",wTitle:"Check the score",wText:function(n,p){return "You entered +"+p+" for "+n+". This value is unusual (1, 2 or 3 times the cube)."},wFix:"Fix",wOk:"It's fine",eTitle:"Game won by",eType:"Game type",eSimple:"Single",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube not playable in the Crawford game.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", "+c+" cube"+" = "+p+(p>1?" points":" point")},eCancel:"Cancel",eOk:"Confirm",eSheet:"Score sheet",sheet:"Score sheet",sheetSub:function(n,g){return "Match to "+n+" · "+g+(g>1?" games":" game")},sheetPts:"Pts",sheetDur:"Time",sheetWin:function(n,a,b){return "Winner: "+n+" · "+a+" – "+b},sheetWinT:function(n,a,b){return "Winner on time: "+n+" · score "+a+" – "+b},sheetLeg:"S(ingle) / G(ammon) / B(ackgammon)\n×N = N cube",sheetTot:"Total playing time",sheetEmpty:"No game finished yet",hScore:"Score",oScore:"Score style",ssLight:"Light",ssYellow:"Yellow on black",ssNavy:"White on navy",ssBY:"Black on yellow",ssRed:"White on red",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",
  nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",stats:"This app anonymously counts how many times it is opened and on how many devices it is installed (GoatCounter), with no cookies and no personal data.",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
  close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"New match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
@@ -262,8 +266,7 @@ var started=false;
 function startMatch(){
   var fresh=G.state==="idle"&&G.score[0]===0&&G.score[1]===0;
   if(started&&!fresh){
-    G.hist.push({full:true,t:G.t.slice(),active:G.active,delay:G.delay,score:G.score.slice(),log:G.log.slice(),ev:G.ev.slice(),tot:G.tot,play:G.play||0,N:G.N,D:G.D,money:G.money});
-    if(G.hist.length>50)G.hist.shift();
+    G.prev={t:G.t.slice(),active:G.active,delay:G.delay,score:G.score.slice(),log:G.log.slice(),ev:G.ev.slice(),tot:G.tot,play:G.play||0,run:G.run||0,N:G.N,D:G.D,money:G.money,winner:G.winner,flagged:G.flagged,state:G.state,cfg:{match:cfg.match,tpp:cfg.tpp,delay:cfg.delay,mode:cfg.mode,moneyMin:cfg.moneyMin}};
   }
   started=true;
   var keep=G.hist;
@@ -382,6 +385,20 @@ function undo(){
   G.winner=G.score[0]>=G.N?0:(G.score[1]>=G.N?1:null);
   G.state=(G.active===null)?"idle":"paused";
   render();
+}
+function restorePrev(){
+  var p=G.prev;if(!p)return;
+  stopAlarm();
+  G.t=p.t.slice();G.active=p.active;G.delay=p.delay;G.score=p.score.slice();G.log=p.log.slice();G.ev=p.ev.slice();
+  G.tot=p.tot;G.play=p.play;G.run=p.run;G.N=p.N;G.D=p.D;G.money=p.money;G.winner=p.winner;G.flagged=p.flagged;
+  G.state=p.state==="running"?"paused":p.state;
+  Object.assign(cfg,p.cfg);save();G.prev=null;render();
+}
+function isFresh(){return G.state==="idle"&&G.score[0]===0&&G.score[1]===0}
+var cnFn=null;
+function confirmNew(fn){
+  if(isFresh()){fn();return}
+  cnFn=fn;$("#cnew").classList.add("open");
 }
 function endGame(){
   if(G.state==="idle")return;
@@ -592,8 +609,7 @@ $("#wOk").addEventListener("click",function(){
 $("#sclose").addEventListener("click",function(){$("#sheet").classList.remove("open")});
 $("#sheet").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
 $("#bPause").addEventListener("click",pause);
-$("#bUndo").addEventListener("click",undo);
-$("#bEnd").addEventListener("click",function(){if(G.winner!==null||G.state==="flag")startMatch();else endGame()});
+$("#bEnd").addEventListener("click",function(){if(G.winner!==null||G.state==="flag")confirmNew(startMatch);else endGame()});
 var rt=null;
 document.addEventListener("keydown",function(e){
   if($("#setup").classList.contains("open"))return;
@@ -618,6 +634,7 @@ function chips(id,vals,key,label,unitCustom){
 }
 function sec(v){if(v<60)return v+" s";var m=Math.floor(v/60),r=v%60;return r?m+" min "+r:m+" min"}
 function refreshSetup(skip){
+  $("#prevBox").style.display=G.prev?"block":"none";
   [["#cMatch","match"],["#cTpp","tpp"],["#cDelay","delay"],["#cMoney","moneyMin"]].forEach(function(p){
     var box=$(p[0]),found=false;
     box.querySelectorAll(".chip").forEach(function(c){var on=+c.dataset.v===cfg[p[1]];c.classList.toggle("on",on);if(on)found=true});
@@ -630,7 +647,7 @@ function refreshSetup(skip){
   $("#total").textContent=mo?t("totalMoney")(fmt(cfg.moneyMin*60000),cfg.delay):t("total")(fmt(tot*1000),cfg.match,sec(cfg.tpp),cfg.delay);
   $("#oSound").checked=cfg.sound;$("#oVibe").checked=cfg.vibe;$("#oClick").checked=cfg.click;$("#oWake").checked=cfg.wake;$("#oTenths").checked=cfg.tenths;$("#oDetail").checked=cfg.detail;$("#oClickType").value=cfg.clickType;if($("#oClickType").value!==cfg.clickType)$("#oClickType").value="soft";$("#oWarnType").value=cfg.warnType;if($("#oWarnType").value!==cfg.warnType)$("#oWarnType").value="dig";$("#oWarn").value=String(cfg.warn);$("#oFlash").value=String(cfg.flash);
 }
-chips("#cMatch",[1,3,5,7,9,11,13,15,17,21],"match",String,"points");
+chips("#cMatch",[1,3,5,7,9,11,13,15,17,19],"match",String,"points");
 chips("#cTpp",[30,60,90,120,180],"tpp",sec,"s");
 chips("#cMoney",[5,10,15,20,30,45,60],"moneyMin",function(v){return v+" min"},"min");
 chips("#cDelay",[0,5,10,12,15],"delay",function(v){return v+" s"},"s");
@@ -649,15 +666,13 @@ function openSetup(){if(G.state==="running")pause();refreshSetup();$("#setup").c
 $("#bSet").addEventListener("click",openSetup);
 $("#close").addEventListener("click",function(){$("#setup").classList.remove("open");save()});
 $("#go").addEventListener("click",function(){
-  var b=this,fresh=G.state==="idle"&&G.score[0]===0&&G.score[1]===0;
-  if(!fresh&&!b.classList.contains("confirm")){
-    b.classList.add("confirm");b.textContent=t("sure");
-    rt=setTimeout(function(){b.classList.remove("confirm");b.textContent=t("go")},3000);return;
-  }
-  clearTimeout(rt);b.classList.remove("confirm");b.textContent=t("go");
   if(cfg.match<1)cfg.match=1;
-  save();$("#setup").classList.remove("open");startMatch();
+  save();
+  confirmNew(function(){$("#setup").classList.remove("open");startMatch()});
 });
+$("#cnCancel").addEventListener("click",function(){cnFn=null;$("#cnew").classList.remove("open")});
+$("#cnOk").addEventListener("click",function(){$("#cnew").classList.remove("open");var f=cnFn;cnFn=null;if(f)f()});
+$("#bPrev").addEventListener("click",function(){restorePrev();$("#setup").classList.remove("open");refreshSetup()});
 try{if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)$("#fs").style.display="none"}catch(e){}
 $("#fs").addEventListener("click",function(){
   try{var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}
@@ -670,7 +685,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t(e.dataset.i18n)});
   document.querySelectorAll("#lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===cfg.lang)});
   document.querySelectorAll(".chips input").forEach(function(i){i.placeholder=t("other")});
-  $("#bUndo").title=t("undo");$("#bSet").title=t("settings");$("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
+  $("#bSet").title=t("settings");$("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
   var bp=$("#bPause span");if(bp&&G.state!=="paused")bp.textContent=t("pause");
   $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf");
 }
