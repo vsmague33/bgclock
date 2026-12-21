@@ -279,7 +279,7 @@ html[data-side=left] #cluster.money{border:0}
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BG Clock · version 2026.12.21-ah<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BG Clock · version 2026.12.21-ai<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -758,7 +758,7 @@ function applyLang(){
   document.querySelectorAll(".chips input").forEach(function(i){i.placeholder=t("other")});
   $("#bSet").title=t("settings");$("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
   var bp=$("#bPause span");if(bp&&G.state!=="paused")bp.textContent=t("pause");
-  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.21-ah";
+  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.21-ai";
   if(typeof applyScoreStyle==="function"&&typeof SSV!=="undefined")applyScoreStyle();if(typeof applyColors==="function"&&typeof CK!=="undefined")applyColors();
 }
 document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener("click",function(){
