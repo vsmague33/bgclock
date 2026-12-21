@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
-<title>BGclock</title>
+<title>BG Clock – Pendule de Backgammon</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8ea6d8">
-<link rel="icon" href="icon-192.png?v=3">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" href="icon-192.png?v=4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BG Clock">
+<meta name="application-name" content="BG Clock">
 <meta name="claude:search" content="Pendule de backgammon à deux joueurs. On règle la longueur du match, le temps par point et le délai avant décompte, puis chaque joueur touche son demi-écran après son coup. Alarme sonore et écran rouge quand le temps est écoulé. Ressemble à une horloge d'échecs avec délai Bronstein.">
 <style>
 :root{
@@ -266,7 +268,7 @@ html[data-side=left] #cluster.money{border:0}
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.21-r<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.21-u<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -287,13 +289,13 @@ fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs et sons",hSounds:"
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",cpNew:"Nouvelle couleur",cpAuto:"Auto",cpHint:"Pastille en pointillés : couleur par défaut.",cpWarn:"Texte peu lisible sur certaines couleurs.",
  nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",stats:"Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
  close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
- defName0:"Adv.",defName1:"Moi",title:"BGclock",
+ defName0:"Adv.",defName1:"Moi",title:"BG Clock – Pendule de Backgammon",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
 en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors & sounds",hSounds:"Sounds",cnTitle:"New match?",cnText:"The current match (score, time, score sheet) will be replaced. You can get it back with “Back to previous match” in the settings.",cnOk:"New match",prevBtn:"↶ Back to previous match",prevHint:"Restores the match in progress before the last “New match”.",oDetail:"Detailed score entry",oSide:"Score position",sideL:"Left",sideR:"Right",wTitle:"Check the score",wText:function(n,p){return "You entered +"+p+" for "+n+". This value is unusual (1, 2 or 3 times the cube)."},wFix:"Fix",wOk:"It's fine",eTitle:"Game won by",eType:"Game type",eSimple:"Single",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube not playable in the Crawford game.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", "+c+" cube"+" = "+p+(p>1?" points":" point")},eCancel:"Cancel",eOk:"Confirm",eSheet:"Score sheet",sheet:"Score sheet",sheetSub:function(n,g){return "Match to "+n+" · "+g+(g>1?" games":" game")},sheetPts:"Pts",sheetDur:"Time",sheetWin:function(n,a,b){return "Winner: "+n+" · "+a+" – "+b},sheetWinT:function(n,a,b){return "Winner on time: "+n+" · score "+a+" – "+b},sheetLeg:"S(ingle) / G(ammon) / B(ackgammon)\n×N = N cube",sheetTot:"Total playing time",sheetEmpty:"No game finished yet",hScore:"Score",oScore:"Score style",ssLight:"Light",ssYellow:"Yellow on black",ssNavy:"White on navy",ssBY:"Black on yellow",ssRed:"White on red",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",cpNew:"New color",cpAuto:"Auto",cpHint:"Dashed circle: default color.",cpWarn:"Text hard to read on some colors.",
  nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",stats:"This app anonymously counts how many times it is opened and on how many devices it is installed (GoatCounter), with no cookies and no personal data.",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
  close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"New match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
- defName0:"Opp.",defName1:"Me",title:"BGclock",
+ defName0:"Opp.",defName1:"Me",title:"BG Clock – Backgammon match clock",
  total:function(f,m,tp,d){return "Starting time per player: "+f+" ("+m+" × "+tp+"), then the clock runs after a "+d+" s delay on every move."}}
 };
 function t(k){return (TX[cfg.lang]||TX.fr)[k]}
@@ -741,7 +743,7 @@ function applyLang(){
   document.querySelectorAll(".chips input").forEach(function(i){i.placeholder=t("other")});
   $("#bSet").title=t("settings");$("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
   var bp=$("#bPause span");if(bp&&G.state!=="paused")bp.textContent=t("pause");
-  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.21-r";
+  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.21-u";
   if(typeof applyScoreStyle==="function"&&typeof SSV!=="undefined")applyScoreStyle();if(typeof applyColors==="function"&&typeof CK!=="undefined")applyColors();
 }
 document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener("click",function(){
