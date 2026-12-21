@@ -123,7 +123,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
 #ep h2,#wp h2,#cp h2{margin:0 0 4px;font-size:19px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{all:unset;cursor:pointer;flex:1 1 56px;box-sizing:border-box;text-align:center;padding:11px 6px;border-radius:12px;background:#e8ecf7;font-weight:600;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ecols{display:flex;gap:10px}.ecol{flex:1;min-width:0}.ecol.er{flex:0 0 42%}#eType{flex-direction:column;flex-wrap:nowrap}#eType button{flex:none;padding:10px 4px}#eCube{display:grid;grid-template-columns:1fr 1fr}#eCube button{flex:none;padding:10px 4px}
+#eType{flex-wrap:nowrap}#eType button{flex:1 1 0;padding:10px 2px;font-size:14px}#eCube{flex-wrap:nowrap;justify-content:center;gap:7px;border:0;border-radius:0;overflow:visible}#eType button,#eWho button{text-align:center}#eCube button{flex:0 1 42px;box-sizing:border-box;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:0;border-radius:9px;background:#fff;border:2.5px solid #1b2340;color:#1b2340;font-size:19px;font-weight:600}#eCube button.on{background:#1b2340;color:#fff}#eCr{text-align:center}
 .seg button.on{background:#1b2340;color:#fff}
 .elab{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#8a93ad;font-weight:600;margin:12px 0 4px}
 #eTot{margin-top:12px;padding:9px;border-radius:12px;background:#e1e6f3;text-align:center;font-weight:700}
@@ -136,7 +136,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
 #bPrev{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;text-align:center;padding:12px;border-radius:12px;font-weight:600;background:#fff3d6;color:#6b4a00;border:1px solid #e8c36a;margin-top:12px}
 #wText{margin:8px 0 4px;font-size:15px;line-height:1.4}
 .lab2{font-size:11px;color:#8a93ad;font-weight:600}
-@media(max-height:460px){#ep,#wp,#cp{padding:10px}.seg{gap:4px}.seg button,#eType button,#eCube button{padding:7px 4px;font-size:14px}.elab{margin:7px 0 3px}#eTot{margin-top:8px;padding:6px}.ebtn{margin:8px -10px -10px;padding:8px 10px 10px;bottom:-10px}#ep h2{display:none}#ep .seg button,#eType button,#eCube button{padding:5px 4px;font-size:13px}#eTot{margin-top:6px;padding:5px;font-size:14px}.ebtn button{padding:8px}.ebtn{margin-top:6px}#eAway{font-size:12px}}
+@media(max-height:460px){#ep,#wp,#cp{padding:10px}.seg{gap:4px}.seg button,#eType button{padding:7px 4px;font-size:14px}#eCube button{font-size:16px}.elab{margin:7px 0 3px}#eTot{margin-top:8px;padding:6px}.ebtn{margin:8px -10px -10px;padding:8px 10px 10px;bottom:-10px}#ep h2{display:none}#ep .seg button,#eType button,#eCube button{padding:5px 4px;font-size:13px}#eTot{margin-top:6px;padding:5px;font-size:14px}.ebtn button{padding:8px}.ebtn{margin-top:6px}#eAway{font-size:12px}}
 #sheet{position:fixed;inset:0;background:rgba(10,18,40,.7);display:none;align-items:center;justify-content:center;z-index:13;padding:12px}
 #sheet.open{display:flex}
 #sp{background:var(--panel);color:#14203a;border-radius:18px;padding:18px;width:100%;max-width:340px;max-height:96dvh;overflow:auto}
@@ -217,8 +217,8 @@ html[data-side=left] #cluster.money{border:0}
 #fs,#manual{background:#e8ecf7;color:inherit;text-decoration:none;margin-top:6px;display:block;text-align:center;padding:10px;border-radius:10px;cursor:pointer}
 </style>
 <div id="entry"><div id="ep"><h2 data-i18n="eTitle">Partie gagnée par</h2><div class="seg" id="eWho"></div><div class="ssub" id="eAway" style="margin:6px 0 0"></div>
-<div class="ecols"><div class="ecol"><div class="elab" data-i18n="eType">Type de partie</div><div class="seg" id="eType"></div></div>
-<div class="ecol er" id="eCubeBox"><div class="elab" data-i18n="eCube">Cube</div><div class="seg" id="eCube"></div><div id="eCr"></div></div></div>
+<div class="elab" data-i18n="eType">Type de partie</div><div class="seg" id="eType"></div>
+<div id="eCubeBox"><div class="elab" data-i18n="eCube" style="text-align:center">Cube</div><div class="seg" id="eCube"></div><div id="eCr"></div></div>
 <div id="eTot"></div><div class="ebtn"><button id="eCancel" data-i18n="eCancel">Annuler</button><button id="eOk" class="p" data-i18n="eOk">Valider</button></div></div></div>
 <div id="cpk"><div id="cpp"><h2 id="cpT"></h2><div id="cSV"><i></i></div><div id="cH"><i></i></div>
 <div id="cCur"><span id="cBig"></span><span><span data-i18n="cpNew">Nouvelle couleur</span><br><b id="cHex"></b></span></div>
@@ -271,7 +271,7 @@ html[data-side=left] #cluster.money{border:0}
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.21-y<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.21-z<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -639,7 +639,7 @@ function renderEntry(){
   seg("#eType",[[1,t("eSimple")],[2,t("eGammon")],[3,t("eBack")]],E.m,function(v){E.m=v;renderEntry()});
   var cs=[];for(var c=1;c<=mx;c*=2)cs.push([c,String(c)]);
   if(cr){$("#eCube").style.display="none";$("#eCr").textContent=t("eNoCube")}
-  else{$("#eCube").style.display="grid";$("#eCr").textContent="";seg("#eCube",cs,E.c,function(v){E.c=v;renderEntry()})}
+  else{$("#eCube").style.display="flex";$("#eCr").textContent="";seg("#eCube",cs,E.c,function(v){E.c=v;renderEntry()})}
   var ty=[t("eSimple"),t("eGammon"),t("eBack")][E.m-1],p=E.m*E.c;
   $("#eTot").textContent=t("eTot")(ty,E.c,p);
 }
@@ -749,7 +749,7 @@ function applyLang(){
   document.querySelectorAll(".chips input").forEach(function(i){i.placeholder=t("other")});
   $("#bSet").title=t("settings");$("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
   var bp=$("#bPause span");if(bp&&G.state!=="paused")bp.textContent=t("pause");
-  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.21-y";
+  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.21-z";
   if(typeof applyScoreStyle==="function"&&typeof SSV!=="undefined")applyScoreStyle();if(typeof applyColors==="function"&&typeof CK!=="undefined")applyColors();
 }
 document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener("click",function(){
@@ -836,7 +836,7 @@ document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click"
 applyColors();
 
 /* test hooks (sans effet en usage normal) */
-window.__bg={G:G,render:render,tap:tap,tick:tick,startMatch:startMatch,cfg:cfg,setNow:function(f){now=f}};
+window.__bg={openEntry:function(i){openEntry(i)},G:G,render:render,tap:tap,tick:tick,startMatch:startMatch,cfg:cfg,setNow:function(f){now=f}};
 applyLang();
 refreshSetup();
 startMatch();
