@@ -22,6 +22,31 @@
 html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#000;touch-action:manipulation}
 #app{--hc:288px;--ic:24px;--bh:80px;--sw:clamp(100px,27vw,112px);--bw:58px;position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:640px;margin:0 auto}
 #main{flex:1;min-height:0;display:flex;flex-direction:column;container-type:inline-size}
+#cpk{position:fixed;inset:0;background:rgba(10,18,40,.7);display:none;align-items:center;justify-content:center;z-index:14;padding:12px}
+#cpk.open{display:flex}
+#cpp{background:#fff;color:#1b2340;border-radius:16px;padding:16px;width:100%;max-width:310px;max-height:100%;overflow:auto}
+#cpp h2{margin:0 0 12px;font-size:18px}
+#cSV{height:150px;border-radius:10px;position:relative;touch-action:none;cursor:crosshair}
+#cSV i,#cH i{position:absolute;width:22px;height:22px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0007;margin:-11px 0 0 -11px;pointer-events:none}
+#cH{height:26px;border-radius:13px;margin-top:14px;position:relative;touch-action:none;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+#cH i{top:50%}
+#cCur{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px}
+#cBig{width:56px;height:34px;border-radius:8px;border:1px solid #9aa;flex:none}
+#cPre{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+#cPre button{all:unset;box-sizing:border-box;width:30px;height:30px;border-radius:50%;border:1px solid #0004;cursor:pointer;text-align:center;font-size:10px;font-weight:700;line-height:28px;background-clip:padding-box}
+#cPre button.def{border:2px dashed #1b2340}
+#cPre button.sel{outline:3px solid #3a55d4;outline-offset:1px}
+#cWarn{color:#c0392b;font-size:13px;margin-top:10px;display:none}
+#cHint{font-size:12px;color:#667;margin-top:8px}
+.cpb{display:flex;gap:10px;margin-top:16px}.cpb button{all:unset;flex:1;text-align:center;padding:12px;border-radius:10px;background:#e8ecf7;cursor:pointer;font-size:15px}.cpb .p{background:#3a55d4;color:#fff}
+.swb{all:unset;box-sizing:border-box;width:56px;height:36px;border:1px solid #b9c3e0;border-radius:8px;cursor:pointer;text-align:center;font-size:12px;font-weight:700;line-height:34px;color:#14203a}
+#oScore{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #b9c3e0;border-radius:10px;padding:5px 10px;font-size:14px}
+.ssc{display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;border-radius:6px;font:800 20px system-ui;border:1px solid #0003;flex:none}
+#rScore{position:relative}
+#ssList{display:none;position:absolute;right:0;top:100%;z-index:5;background:#fff;border:1px solid #b9c3e0;border-radius:12px;box-shadow:0 8px 24px #0004;overflow:hidden;min-width:250px}
+#ssList.open{display:block}
+#ssList div{display:flex;align-items:center;gap:12px;padding:9px 12px;font-size:15px;cursor:pointer;border-bottom:1px solid #eef0f6}
+#ssList div:last-child{border-bottom:0}#ssList div.sel{background:#eef1ff}#ssList div span.n{flex:1}#ssList div b{color:#3a55d4}
 </style>
 <script data-goatcounter="https://bgclock.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -29,10 +54,10 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 <body>
 <div id="app"><div id="main">
 <style>
-.half{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:var(--inactive);color:var(--text);transition:background .15s;cursor:pointer;overflow:hidden}
-.half.active{background:var(--active)}
-.half.paused{background:var(--paused)}
-.half.win{background:var(--win)}
+.half{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:var(--inactive);color:var(--tx-i,var(--text));transition:background .15s;cursor:pointer;overflow:hidden}
+.half.active{background:var(--active);color:var(--tx-a,var(--text))}
+.half.paused{background:var(--paused);color:var(--tx-p,var(--text))}
+.half.win{background:var(--win);color:var(--tx-w,var(--text))}
 .half.flag{background:var(--flag);color:#fff;animation:blink .5s steps(2) 12}
 @keyframes blink2{50%{background:#ff9a9a}}
 .half.low{background:var(--flag);color:#fff;animation:blink2 1s steps(2) infinite}
@@ -182,6 +207,10 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
 <div class="ecols"><div class="ecol"><div class="elab" data-i18n="eType">Type de partie</div><div class="seg" id="eType"></div></div>
 <div class="ecol er" id="eCubeBox"><div class="elab" data-i18n="eCube">Cube</div><div class="seg" id="eCube"></div><div id="eCr"></div></div></div>
 <div id="eTot"></div><div class="ebtn"><button id="eCancel" data-i18n="eCancel">Annuler</button><button id="eOk" class="p" data-i18n="eOk">Valider</button></div></div></div>
+<div id="cpk"><div id="cpp"><h2 id="cpT"></h2><div id="cSV"><i></i></div><div id="cH"><i></i></div>
+<div id="cCur"><span id="cBig"></span><span><span data-i18n="cpNew">Nouvelle couleur</span><br><b id="cHex"></b></span></div>
+<div id="cPre"></div><div id="cHint" data-i18n="cpHint">Pastille en pointillés : couleur par défaut.</div><div id="cWarn" data-i18n="cpWarn">Texte peu lisible sur certaines couleurs.</div>
+<div class="cpb"><button id="cpCancel" data-i18n="eCancel">Annuler</button><button id="cpOk" class="p">OK</button></div></div></div>
 <div id="cnew"><div id="cp"><h2 data-i18n="cnTitle">Nouveau match ?</h2><div id="cnText" data-i18n="cnText"></div><div class="ebtn" style="position:static;margin:12px 0 0;padding:0"><button id="cnCancel" data-i18n="eCancel">Annuler</button><button id="cnOk" class="p" data-i18n="cnOk">Nouveau match</button></div></div></div>
 <div id="warn"><div id="wp"><h2 data-i18n="wTitle">Score à vérifier</h2><div id="wText"></div><div class="ebtn" style="position:static;margin:12px 0 0;padding:0"><button id="wFix" data-i18n="wFix">Corriger</button><button id="wOk" class="p" data-i18n="wOk">C'est bon</button></div></div></div>
 <div id="sheet"><div id="sp"><h2 data-i18n="sheet">Feuille de score</h2><div class="ssub" id="ssub"></div><table id="stb"></table><div id="sres" style="margin:12px 0 0;padding:10px;border-radius:12px;background:#e1e6f3;text-align:center;font-weight:700;display:none"></div><div class="ssub" id="sleg" style="margin:8px 0 0;font-size:12px;white-space:pre-line"></div><button id="sclose" data-i18n="close">Fermer</button></div></div>
@@ -202,14 +231,14 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
   <div id="prevBox" style="display:none"><button id="bPrev" data-i18n="prevBtn">↶ Revenir au match précédent</button><div class="ssub" id="prevHint" data-i18n="prevHint" style="margin:6px 2px 0"></div></div>
   </div>
   <div class="pane" id="pColors">
-    <label class="crow"><span data-i18n="cActive">Joueur actif</span><input type="color" id="kActive"></label>
-    <label class="crow"><span data-i18n="cInactive">Joueur inactif</span><input type="color" id="kInactive"></label>
-    <label class="crow"><span data-i18n="pause">Pause</span><input type="color" id="kPaused"></label>
-    <label class="crow"><span data-i18n="cFlag">Temps écoulé</span><input type="color" id="kFlag"></label>
-    <label class="crow"><span data-i18n="cText">Texte des pendules</span><input type="color" id="kText"></label>
-    <button id="cdef" data-i18n="cdef">Couleurs par défaut</button>
+    <label class="crow"><span data-i18n="cActive">Joueur actif</span><button type="button" class="swb" id="kActive"></button></label>
+    <label class="crow"><span data-i18n="cInactive">Joueur inactif</span><button type="button" class="swb" id="kInactive"></button></label>
+    <label class="crow"><span data-i18n="pause">Pause</span><button type="button" class="swb" id="kPaused"></button></label>
+    <label class="crow"><span data-i18n="cFlag">Temps écoulé</span><button type="button" class="swb" id="kFlag"></button></label>
+    <label class="crow"><span data-i18n="cText">Texte des pendules</span><button type="button" class="swb" id="kText"></button></label>
     <div class="sh" data-i18n="hScore">Score</div>
-    <label class="row"><span data-i18n="oScore">Style du score</span><select id="oScore"><option value="light" data-i18n="ssLight">Clair</option><option value="yellow" data-i18n="ssYellow">Jaune sur noir</option><option value="blackyellow" data-i18n="ssBY">Noir sur jaune</option><option value="red" data-i18n="ssRed">Blanc sur rouge</option><option value="navy" data-i18n="ssNavy">Blanc sur bleu nuit</option></select></label>
+    <div class="row" id="rScore"><span data-i18n="oScore">Style du score</span><button type="button" id="oScore"></button><div id="ssList"></div></div>
+    <button id="cdef" data-i18n="cdef">Couleurs par défaut</button>
     <div class="sh" data-i18n="hSounds">Sons</div>
     <label class="row"><span data-i18n="oSound">Alarme sonore</span><input type="checkbox" id="oSound"></label>
     <label class="row"><span data-i18n="oClick">Clic à chaque coup</span><input type="checkbox" id="oClick"></label>
@@ -227,7 +256,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.21-n<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.21-q<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -237,7 +266,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)};
-var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,clickType:"soft",warn:0,warnType:"dig",flash:0,scoreStyle:"light",detail:false,wake:true,tenths:false,lang:"fr",mode:"match",moneyMin:15,name0:"Adv.",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"#14203a"};
+var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,clickType:"soft",warn:0,warnType:"dig",flash:0,scoreStyle:"light",detail:false,wake:true,tenths:false,lang:"fr",mode:"match",moneyMin:15,name0:"Adv.",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"auto"};
 var cfg=Object.assign({},DEF);
 try{var s=JSON.parse(localStorage.getItem("bgclock")||"{}");Object.assign(cfg,s)}catch(e){}
 if(cfg.lang!=="en")cfg.lang="fr";
@@ -245,13 +274,13 @@ if(cfg.name1==="Valéry")cfg.name1=(cfg.lang==="en"?"Me":"Moi");
 if(cfg.name0==="Adversaire"||cfg.name0==="Opponent"||(cfg.name0==="Opp."&&cfg.lang!=="en"))cfg.name0=(cfg.lang==="en"?"Opp.":"Adv.");
 var TX={
 fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs et sons",hSounds:"Sons",cnTitle:"Nouveau match ?",cnText:"Le match en cours (score, temps, feuille de score) sera remplacé. Vous pourrez le retrouver avec « Revenir au match précédent » dans les réglages.",cnOk:"Nouveau match",prevBtn:"↶ Revenir au match précédent",prevHint:"Rétablit le match en cours avant le dernier « Nouveau match ».",oDetail:"Saisie détaillée du score",wTitle:"Score à vérifier",wText:function(n,p){return "Vous avez saisi +"+p+" pour "+n+". Cette valeur est inhabituelle (1, 2 ou 3 fois le cube)."},wFix:"Corriger",wOk:"C'est bon",eTitle:"Partie gagnée par",eType:"Type de partie",eSimple:"Simple",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube non jouable en Crawford.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", cube à "+c+" = "+p+(p>1?" points":" point")},eCancel:"Annuler",eOk:"Valider",eSheet:"Feuille de score",sheet:"Feuille de score",sheetSub:function(n,g){return "Match en "+n+" · "+g+(g>1?" parties":" partie")},sheetPts:"Pts",sheetDur:"Durée",sheetWin:function(n,a,b){return "Vainqueur : "+n+" · "+a+" – "+b},sheetWinT:function(n,a,b){return "Vainqueur au temps : "+n+" · score "+a+" – "+b},sheetLeg:"S(imple) / G(ammon) / B(ackgammon)\n×N = cube à N",sheetTot:"Temps de jeu total",sheetEmpty:"Aucune partie terminée",hScore:"Score",oScore:"Style du score",ssLight:"Clair",ssYellow:"Jaune sur noir",ssNavy:"Blanc sur bleu nuit",ssBY:"Noir sur jaune",ssRed:"Blanc sur rouge",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
- cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",
+ cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",cpNew:"Nouvelle couleur",cpAuto:"Auto",cpHint:"Pastille en pointillés : couleur par défaut.",cpWarn:"Texte peu lisible sur certaines couleurs.",
  nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",stats:"Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
  close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adv.",defName1:"Moi",title:"BGclock",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
 en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors & sounds",hSounds:"Sounds",cnTitle:"New match?",cnText:"The current match (score, time, score sheet) will be replaced. You can get it back with “Back to previous match” in the settings.",cnOk:"New match",prevBtn:"↶ Back to previous match",prevHint:"Restores the match in progress before the last “New match”.",oDetail:"Detailed score entry",wTitle:"Check the score",wText:function(n,p){return "You entered +"+p+" for "+n+". This value is unusual (1, 2 or 3 times the cube)."},wFix:"Fix",wOk:"It's fine",eTitle:"Game won by",eType:"Game type",eSimple:"Single",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube not playable in the Crawford game.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", "+c+" cube"+" = "+p+(p>1?" points":" point")},eCancel:"Cancel",eOk:"Confirm",eSheet:"Score sheet",sheet:"Score sheet",sheetSub:function(n,g){return "Match to "+n+" · "+g+(g>1?" games":" game")},sheetPts:"Pts",sheetDur:"Time",sheetWin:function(n,a,b){return "Winner: "+n+" · "+a+" – "+b},sheetWinT:function(n,a,b){return "Winner on time: "+n+" · score "+a+" – "+b},sheetLeg:"S(ingle) / G(ammon) / B(ackgammon)\n×N = N cube",sheetTot:"Total playing time",sheetEmpty:"No game finished yet",hScore:"Score",oScore:"Score style",ssLight:"Light",ssYellow:"Yellow on black",ssNavy:"White on navy",ssBY:"Black on yellow",ssRed:"White on red",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
- cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",
+ cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",cpNew:"New color",cpAuto:"Auto",cpHint:"Dashed circle: default color.",cpWarn:"Text hard to read on some colors.",
  nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",stats:"This app anonymously counts how many times it is opened and on how many devices it is installed (GoatCounter), with no cookies and no personal data.",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
  close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"New match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
  defName0:"Opp.",defName1:"Me",title:"BGclock",
@@ -653,8 +682,19 @@ chips("#cMoney",[5,10,15,20,30,45,60],"moneyMin",function(v){return v+" min"},"m
 chips("#cDelay",[0,5,10,12,15],"delay",function(v){return v+" s"},"s");
 document.querySelectorAll("#cMode .chip").forEach(function(c){c.addEventListener("click",function(){cfg.mode=c.dataset.m;save();refreshSetup()})});
 $("#oClickType").addEventListener("change",function(){cfg.clickType=this.value;save();audio();playClick(cfg.clickType)});
-function applyScoreStyle(){if(["light","yellow","blackyellow","red","navy"].indexOf(cfg.scoreStyle)<0)cfg.scoreStyle="light";document.documentElement.setAttribute("data-ss",cfg.scoreStyle);var e=$("#oScore");if(e)e.value=cfg.scoreStyle}
-$("#oScore").addEventListener("change",function(){cfg.scoreStyle=this.value;applyScoreStyle();save()});
+var SSV=[["light","ssLight","#fff","#14203a"],["yellow","ssYellow","#000","#ffd400"],["blackyellow","ssBY","#ffd400","#111"],["red","ssRed","#c62828","#fff"],["navy","ssNavy","#1b2340","#fff"]];
+function ssChip(v){return '<span class="ssc" style="background:'+v[2]+';color:'+v[3]+'">2</span>'}
+function applyScoreStyle(){
+  if(SSV.every(function(v){return v[0]!==cfg.scoreStyle}))cfg.scoreStyle="light";
+  document.documentElement.setAttribute("data-ss",cfg.scoreStyle);
+  var cur=SSV.filter(function(v){return v[0]===cfg.scoreStyle})[0],e=$("#oScore");
+  if(e)e.innerHTML=ssChip(cur)+"<span>"+t(cur[1])+" \u25BE</span>";
+  var l=$("#ssList");if(l){l.innerHTML="";SSV.forEach(function(v){var d=document.createElement("div");if(v[0]===cfg.scoreStyle)d.className="sel";
+    d.innerHTML=ssChip(v)+'<span class="n">'+t(v[1])+"</span>"+(v[0]===cfg.scoreStyle?"<b>\u2713</b>":"");
+    d.addEventListener("click",function(ev){ev.stopPropagation();cfg.scoreStyle=v[0];l.classList.remove("open");applyScoreStyle();save()});l.appendChild(d)})}
+}
+$("#oScore").addEventListener("click",function(ev){ev.stopPropagation();var l=$("#ssList");l.classList.toggle("open");if(l.classList.contains("open"))setTimeout(function(){try{l.scrollIntoView({block:"nearest"})}catch(e){}},30)});
+document.addEventListener("click",function(){var l=$("#ssList");if(l)l.classList.remove("open")});
 applyScoreStyle();
 $("#oFlash").addEventListener("change",function(){cfg.flash=parseInt(this.value,10)||0;save();render()});
 $("#oWarnType").addEventListener("change",function(){cfg.warnType=this.value;save();audio();warnBeep(10);setTimeout(function(){warnBeep(3)},500)});
@@ -687,7 +727,8 @@ function applyLang(){
   document.querySelectorAll(".chips input").forEach(function(i){i.placeholder=t("other")});
   $("#bSet").title=t("settings");$("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
   var bp=$("#bPause span");if(bp&&G.state!=="paused")bp.textContent=t("pause");
-  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.21-n";
+  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.21-q";
+  if(typeof applyScoreStyle==="function"&&typeof SSV!=="undefined")applyScoreStyle();if(typeof applyColors==="function"&&typeof CK!=="undefined")applyColors();
 }
 document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener("click",function(){
   var old=cfg.lang,nw=b.dataset.lang;if(old===nw)return;
@@ -702,8 +743,68 @@ document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener
 });
 /* ---------- couleurs & onglets ---------- */
 var CK=[["kActive","cActive","--active"],["kInactive","cInactive","--inactive"],["kPaused","cPaused","--paused"],["kFlag","cFlag","--flag"],["kText","cText","--text"]];
-function applyColors(){CK.forEach(function(c){document.documentElement.style.setProperty(c[2],cfg[c[1]]);var e=document.getElementById(c[0]);if(e)e.value=cfg[c[1]]})}
-CK.forEach(function(c){document.getElementById(c[0]).addEventListener("input",function(){cfg[c[1]]=this.value;applyColors();save()})});
+function applyColors(){
+  var st=document.documentElement.style,auto=cfg.cText==="auto";
+  CK.forEach(function(c){var v=cfg[c[1]],e=document.getElementById(c[0]);
+    if(c[1]==="cText"){st.setProperty("--text",auto?"#14203a":v);if(e){if(auto){e.style.background="#fff";e.textContent=t("cpAuto")}else{e.style.background=v;e.textContent=""}}}
+    else{st.setProperty(c[2],v);if(e)e.style.background=v}});
+  [["--tx-a","cActive"],["--tx-i","cInactive"],["--tx-p","cPaused"]].forEach(function(p){if(auto)st.setProperty(p[0],autoTx(cfg[p[1]]));else st.removeProperty(p[0])});
+  if(auto)st.setProperty("--tx-w",autoTx("#4a7be0"));else st.removeProperty("--tx-w");
+}
+
+var PRE={cActive:["#34b38f","#22c55e","#1f7a4d","#14b8a6","#facc15","#fb923c","#f472b6","#ffffff"],
+cInactive:["#8ea6d8","#3b5bb5","#64748b","#cbd5e1","#475569","#a78bfa","#7c9885","#111827"],
+cPaused:["#c9b27a","#e7d9b0","#9ca3af","#d99a1c","#bcd4ee","#c4b5e8","#4b5563","#f5f0e1"],
+cFlag:["#dd3333","#ff1f1f","#8b1a1a","#f97316","#d6247f","#facc15","#7c3aed","#111827"],
+cText:["auto","#14203a","#000000","#ffffff","#374151","#fef9c3","#0b1b4d","#4a2c17"]};
+var CPT={cActive:"cActive",cInactive:"cInactive",cPaused:"pause",cFlag:"cFlag",cText:"cText"};
+function h2r(h){h=h.replace("#","");return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
+function r2h(r){return "#"+r.map(function(x){x=Math.max(0,Math.min(255,Math.round(x)));return (x<16?"0":"")+x.toString(16)}).join("")}
+function hsv2rgb(h,s,v){var f=function(n){var k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return [f(5)*255,f(3)*255,f(1)*255]}
+function rgb2hsv(r,g,b){r/=255;g/=255;b/=255;var m=Math.max(r,g,b),d=m-Math.min(r,g,b),h=0;if(d){if(m===r)h=((g-b)/d+6)%6;else if(m===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60}return {h:h,s:m?d/m:0,v:m}}
+function lum(hex){var c=h2r(hex).map(function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function contrast(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function autoTx(bg){return contrast(bg,"#0f172a")>=contrast(bg,"#ffffff")?"#0f172a":"#ffffff"}
+var cpKey=null,cp={h:0,s:1,v:1,auto:false};
+function cpHex(){return r2h(hsv2rgb(cp.h,cp.s,cp.v))}
+function cpRender(){
+  var hx=cp.auto?null:cpHex(),sv=$("#cSV");
+  sv.style.background="linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl("+Math.round(cp.h)+",100%,50%))";
+  sv.firstChild.style.left=(cp.s*100)+"%";sv.firstChild.style.top=((1-cp.v)*100)+"%";sv.firstChild.style.background=hx||"#fff";
+  var hh=$("#cH").firstChild;hh.style.left=(cp.h/360*100)+"%";hh.style.background="hsl("+Math.round(cp.h)+",100%,50%)";
+  var big=$("#cBig");
+  if(cp.auto){big.style.background="#fff";big.style.font="700 13px system-ui";big.style.lineHeight="32px";big.style.textAlign="center";big.textContent=t("cpAuto");$("#cHex").textContent=t("cpAuto")}
+  else{big.style.background=hx;big.textContent="";$("#cHex").textContent=hx.toUpperCase()}
+  Array.prototype.forEach.call($("#cPre").children,function(b){b.classList.toggle("sel",b.dataset.v===(cp.auto?"auto":hx))});
+  var w=false;
+  if(cpKey==="cText"&&!cp.auto){w=["cActive","cInactive","cPaused"].some(function(k){return contrast(hx,cfg[k])<3})}
+  $("#cWarn").style.display=w?"block":"none";
+}
+function cpSet(hex){var c=h2r(hex),o=rgb2hsv(c[0],c[1],c[2]);cp.auto=false;cp.h=o.h;cp.s=o.s;cp.v=o.v}
+function openPick(key){
+  cpKey=key;var cur=cfg[key];
+  $("#cpT").textContent=t(CPT[key]);
+  var box=$("#cPre");box.innerHTML="";
+  PRE[key].forEach(function(v){
+    var b=document.createElement("button");b.type="button";b.dataset.v=v;
+    if(v==="auto"){b.textContent=t("cpAuto").slice(0,4);b.style.background="#fff";b.style.color="#14203a"}else b.style.background=v;
+    if(v===DEF[key])b.classList.add("def");
+    b.addEventListener("click",function(){if(v==="auto")cp.auto=true;else cpSet(v);cpRender()});
+    box.appendChild(b)});
+  if(cur==="auto")cp.auto=true;else cpSet(cur);
+  $("#cpk").classList.add("open");cpRender();
+}
+function dragPick(el,fn){
+  el.addEventListener("pointerdown",function(e){el.setPointerCapture(e.pointerId);fn(e);
+    var mv=function(ev){fn(ev)},up=function(){el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up)};
+    el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);e.preventDefault()});
+}
+dragPick($("#cSV"),function(e){var r=$("#cSV").getBoundingClientRect();cp.auto=false;cp.s=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));cp.v=1-Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));cpRender()});
+dragPick($("#cH"),function(e){var r=$("#cH").getBoundingClientRect();cp.auto=false;cp.h=Math.max(0,Math.min(359.9,(e.clientX-r.left)/r.width*360));cpRender()});
+$("#cpCancel").addEventListener("click",function(){$("#cpk").classList.remove("open")});
+$("#cpk").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+$("#cpOk").addEventListener("click",function(){cfg[cpKey]=cp.auto?"auto":cpHex();$("#cpk").classList.remove("open");applyColors();save()});
+CK.forEach(function(c){document.getElementById(c[0]).addEventListener("click",function(){openPick(c[1])})});
 $("#cdef").addEventListener("click",function(){cfg.scoreStyle="light";applyScoreStyle();["cActive","cInactive","cPaused","cFlag","cText"].forEach(function(k){cfg[k]=DEF[k]});applyColors();save()});
 document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
   document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===t)});
