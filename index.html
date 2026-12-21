@@ -60,7 +60,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .half.active{background:var(--active);color:var(--tx-a,var(--text))}
 .half.paused{background:var(--paused);color:var(--tx-p,var(--text))}
 .half.win{background:var(--win);color:var(--tx-w,var(--text))}
-.half.flag{background:var(--flag);color:#fff;animation:blink .5s steps(2) 12}
+.half.flag{background:var(--flag);color:#fff}
 @keyframes blink2{50%{background:#ff9a9a}}
 .half.low{background:var(--flag);color:#fff;animation:blink2 1s steps(2) infinite}
 @keyframes blink{50%{background:#fff;color:var(--flag)}}
@@ -146,6 +146,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
 #stb td{padding:9px 2px;text-align:center;border-bottom:1px solid #e1e6f3}
 #stb .sc{width:30%;font-size:22px;font-weight:800}#stb td.lo{font-weight:500;color:#8a93ad}#stb th.sc{font-size:13px;font-weight:700}#stb .v{border-left:2px solid #14203a}
 #stb .r{color:#46557d;font-size:14px}#stb .pts{width:16%;font-weight:700}#stb .du{width:24%;font-variant-numeric:tabular-nums}
+#stb tr.tl td{border-top:2px solid #e0b3b3}#stb tr.tl td.r{font-weight:700;color:#8a1f1f;font-size:13px}
 #stb tr.tot td{border-bottom:0;border-top:2px solid #b9c3e0;font-size:14px;color:#46557d;font-weight:600;padding-top:10px}
 #sclose{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;text-align:center;padding:13px;border-radius:12px;font-weight:600;background:#e8ecf7;margin-top:14px}
 .cell.mid{cursor:pointer !important}#strip.money .cell.mid{cursor:default !important}
@@ -197,6 +198,7 @@ html[data-ss=navy] .cell:not(.mid){background:#1b2340 !important}html[data-ss=na
 .tabs{display:flex;gap:4px;margin-bottom:10px;border-bottom:2px solid #3a52c9}
 .tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 4px;border-radius:10px 10px 0 0;background:#e8ecf7;font-size:14px;font-weight:600}
 .tab.on{background:#3a52c9;color:#fff;font-weight:700}
+html[data-side=left] .rot{-webkit-transform:translate(-50%,-50%) rotate(90deg);transform:translate(-50%,-50%) rotate(90deg)}
 html[data-side=left] #bar{margin-right:0;margin-left:var(--sw)}
 html[data-side=left] #bar .brow{flex-direction:row-reverse}
 html[data-side=left] #bar .col{border-right:0;border-left:1px solid #cfd6e8}
@@ -264,11 +266,12 @@ html[data-side=left] #cluster.money{border:0}
     <label class="row"><span data-i18n="oFlash">Clignotement rouge dans les dernières secondes</span><select id="oFlash"><option value="0" data-i18n="wOff">Désactivé</option><option value="10" data-i18n="w10">10 dernières s</option><option value="15" data-i18n="w15">15 dernières s</option></select></label>
     <label class="row"><span data-i18n="oDetail">Saisie détaillée du score</span><input type="checkbox" id="oDetail"></label>
     <div class="row" id="rSide"><span data-i18n="oSide">Position du score</span><span class="seg"><button type="button" id="sdL" data-i18n="sideL">Gauche</button><button type="button" id="sdR" data-i18n="sideR">Droite</button></span></div>
+    <label class="row"><span data-i18n="oTenthsMin">Dernière minute en dixièmes de seconde</span><input type="checkbox" id="oTenthsMin"></label>
     <label class="row"><span data-i18n="oTenths">Dixièmes de seconde sur le délai</span><input type="checkbox" id="oTenths"></label>
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BGclock · version 2026.12.21-u<br>Created by Valéry Smague 2026</div>
+    <div class="ver">BGclock · version 2026.12.21-y<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -278,22 +281,22 @@ html[data-side=left] #cluster.money{border:0}
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)};
-var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,clickType:"soft",warn:0,warnType:"dig",flash:0,scoreStyle:"light",detail:false,side:"right",wake:true,tenths:false,lang:"fr",mode:"match",moneyMin:15,name0:"Adv.",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"auto"};
+var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,clickType:"soft",warn:0,warnType:"dig",flash:0,scoreStyle:"light",detail:false,side:"right",wake:true,tenths:false,tenthsMin:true,lang:"fr",mode:"match",moneyMin:15,name0:"Adv.",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"auto"};
 var cfg=Object.assign({},DEF);
 try{var s=JSON.parse(localStorage.getItem("bgclock")||"{}");Object.assign(cfg,s)}catch(e){}
 if(cfg.lang!=="en")cfg.lang="fr";
 if(cfg.name1==="Valéry")cfg.name1=(cfg.lang==="en"?"Me":"Moi");
 if(cfg.name0==="Adversaire"||cfg.name0==="Opponent"||(cfg.name0==="Opp."&&cfg.lang!=="en"))cfg.name0=(cfg.lang==="en"?"Opp.":"Adv.");
 var TX={
-fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs et sons",hSounds:"Sons",cnTitle:"Nouveau match ?",cnText:"Le match en cours (score, temps, feuille de score) sera remplacé. Vous pourrez le retrouver avec « Revenir au match précédent » dans les réglages.",cnOk:"Nouveau match",prevBtn:"↶ Revenir au match précédent",prevHint:"Rétablit le match en cours avant le dernier « Nouveau match ».",oDetail:"Saisie détaillée du score",oSide:"Position du score",sideL:"Gauche",sideR:"Droite",wTitle:"Score à vérifier",wText:function(n,p){return "Vous avez saisi +"+p+" pour "+n+". Cette valeur est inhabituelle (1, 2 ou 3 fois le cube)."},wFix:"Corriger",wOk:"C'est bon",eTitle:"Partie gagnée par",eType:"Type de partie",eSimple:"Simple",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube non jouable en Crawford.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", cube à "+c+" = "+p+(p>1?" points":" point")},eCancel:"Annuler",eOk:"Valider",eSheet:"Feuille de score",sheet:"Feuille de score",sheetSub:function(n,g){return "Match en "+n+" · "+g+(g>1?" parties":" partie")},sheetPts:"Pts",sheetDur:"Durée",sheetWin:function(n,a,b){return "Vainqueur : "+n+" · "+a+" – "+b},sheetWinT:function(n,a,b){return "Vainqueur au temps : "+n+" · score "+a+" – "+b},sheetLeg:"S(imple) / G(ammon) / B(ackgammon)\n×N = cube à N",sheetTot:"Temps de jeu total",sheetEmpty:"Aucune partie terminée",hScore:"Score",oScore:"Style du score",ssLight:"Clair",ssYellow:"Jaune sur noir",ssNavy:"Blanc sur bleu nuit",ssBY:"Noir sur jaune",ssRed:"Blanc sur rouge",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
+fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs et sons",hSounds:"Sons",cnTitle:"Nouveau match ?",cnText:"Le match en cours (score, temps, feuille de score) sera remplacé. Vous pourrez le retrouver avec « Revenir au match précédent » dans les réglages.",cnOk:"Nouveau match",prevBtn:"↶ Revenir au match précédent",prevHint:"Rétablit le match en cours avant le dernier « Nouveau match ».",oDetail:"Saisie détaillée du score",oSide:"Position du score",sideL:"Gauche",sideR:"Droite",wTitle:"Score à vérifier",wText:function(n,p){return "Vous avez saisi +"+p+" pour "+n+". Cette valeur est inhabituelle (1, 2 ou 3 fois le cube)."},wFix:"Corriger",wOk:"C'est bon",eTitle:"Partie gagnée par",eType:"Type de partie",eSimple:"Simple",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube non jouable en Crawford.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", cube à "+c+" = "+p+(p>1?" points":" point")},eCancel:"Annuler",eOk:"Valider",eSheet:"Feuille de score",sheet:"Feuille de score",sheetSub:function(n,g){return "Match en "+n+" · "+g+(g>1?" parties":" partie")},sheetPts:"Pts",sheetDur:"Durée",sheetWin:function(n,a,b){return "Vainqueur : "+n+" · "+a+" – "+b},sheetTL:function(n){return "Perdu au temps : "+n},sheetWinT:function(n,a,b){return "Vainqueur au temps : "+n+" · "+a+" – "+b},sheetLeg:"S(imple) / G(ammon) / B(ackgammon)\n×N = cube à N",sheetTot:"Temps de jeu total",sheetEmpty:"Aucune partie terminée",hScore:"Score",oScore:"Style du score",ssLight:"Clair",ssYellow:"Jaune sur noir",ssNavy:"Blanc sur bleu nuit",ssBY:"Noir sur jaune",ssRed:"Blanc sur rouge",tabParams:"Paramètres",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
  cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:"Couleurs par défaut",cpNew:"Nouvelle couleur",cpAuto:"Auto",cpHint:"Pastille en pointillés : couleur par défaut.",cpWarn:"Texte peu lisible sur certaines couleurs.",
- nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",stats:"Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
+ nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",stats:"Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 dernières s",w15:"15 dernières s",oTenthsMin:"Dernière minute en dixièmes de seconde",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
  close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adv.",defName1:"Moi",title:"BG Clock – Pendule de Backgammon",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
-en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors & sounds",hSounds:"Sounds",cnTitle:"New match?",cnText:"The current match (score, time, score sheet) will be replaced. You can get it back with “Back to previous match” in the settings.",cnOk:"New match",prevBtn:"↶ Back to previous match",prevHint:"Restores the match in progress before the last “New match”.",oDetail:"Detailed score entry",oSide:"Score position",sideL:"Left",sideR:"Right",wTitle:"Check the score",wText:function(n,p){return "You entered +"+p+" for "+n+". This value is unusual (1, 2 or 3 times the cube)."},wFix:"Fix",wOk:"It's fine",eTitle:"Game won by",eType:"Game type",eSimple:"Single",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube not playable in the Crawford game.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", "+c+" cube"+" = "+p+(p>1?" points":" point")},eCancel:"Cancel",eOk:"Confirm",eSheet:"Score sheet",sheet:"Score sheet",sheetSub:function(n,g){return "Match to "+n+" · "+g+(g>1?" games":" game")},sheetPts:"Pts",sheetDur:"Time",sheetWin:function(n,a,b){return "Winner: "+n+" · "+a+" – "+b},sheetWinT:function(n,a,b){return "Winner on time: "+n+" · score "+a+" – "+b},sheetLeg:"S(ingle) / G(ammon) / B(ackgammon)\n×N = N cube",sheetTot:"Total playing time",sheetEmpty:"No game finished yet",hScore:"Score",oScore:"Score style",ssLight:"Light",ssYellow:"Yellow on black",ssNavy:"White on navy",ssBY:"Black on yellow",ssRed:"White on red",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
+en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors & sounds",hSounds:"Sounds",cnTitle:"New match?",cnText:"The current match (score, time, score sheet) will be replaced. You can get it back with “Back to previous match” in the settings.",cnOk:"New match",prevBtn:"↶ Back to previous match",prevHint:"Restores the match in progress before the last “New match”.",oDetail:"Detailed score entry",oSide:"Score position",sideL:"Left",sideR:"Right",wTitle:"Check the score",wText:function(n,p){return "You entered +"+p+" for "+n+". This value is unusual (1, 2 or 3 times the cube)."},wFix:"Fix",wOk:"It's fine",eTitle:"Game won by",eType:"Game type",eSimple:"Single",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube not playable in the Crawford game.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", "+c+" cube"+" = "+p+(p>1?" points":" point")},eCancel:"Cancel",eOk:"Confirm",eSheet:"Score sheet",sheet:"Score sheet",sheetSub:function(n,g){return "Match to "+n+" · "+g+(g>1?" games":" game")},sheetPts:"Pts",sheetDur:"Time",sheetWin:function(n,a,b){return "Winner: "+n+" · "+a+" – "+b},sheetTL:function(n){return "Lost on time: "+n},sheetWinT:function(n,a,b){return "Winner on time: "+n+" · "+a+" – "+b},sheetLeg:"S(ingle) / G(ammon) / B(ackgammon)\n×N = N cube",sheetTot:"Total playing time",sheetEmpty:"No game finished yet",hScore:"Score",oScore:"Score style",ssLight:"Light",ssYellow:"Yellow on black",ssNavy:"White on navy",ssBY:"Black on yellow",ssRed:"White on red",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
  cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:"Default colors",cpNew:"New color",cpAuto:"Auto",cpHint:"Dashed circle: default color.",cpWarn:"Text hard to read on some colors.",
- nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",stats:"This app anonymously counts how many times it is opened and on how many devices it is installed (GoatCounter), with no cookies and no personal data.",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
+ nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",stats:"This app anonymously counts how many times it is opened and on how many devices it is installed (GoatCounter), with no cookies and no personal data.",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"Last 10 s",w15:"Last 15 s",oTenthsMin:"Last minute in tenths of a second",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
  close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"New match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
  defName0:"Opp.",defName1:"Me",title:"BG Clock – Backgammon match clock",
  total:function(f,m,tp,d){return "Starting time per player: "+f+" ("+m+" × "+tp+"), then the clock runs after a "+d+" s delay on every move."}}
@@ -408,7 +411,7 @@ function tick(){
   }
   if(dt>0){
     var a=G.active;G.t[a]-=dt;
-    if(G.t[a]<=0){G.t[a]=0;G.state="flag";G.flagged=a;startAlarm();}
+    if(G.t[a]<=0){G.t[a]=0;G.state="flag";G.flagged=a;if(!G.money){G.score[1-a]=Math.max(G.score[1-a],G.N);G.winner=1-a}startAlarm();}
     else if(cfg.warn>0&&G.delay<=0){var rs=Math.ceil(G.t[a]/1000);if(rs<=cfg.warn&&rs!==G.lastWarn){G.lastWarn=rs;warnBeep(rs)}}
   }
 }
@@ -503,7 +506,7 @@ function guard(fn){
 }
 var warnBadP=0;
 function changeScore(i,d){
-  if(G.money)return;
+  if(G.money||G.state==="flag")return;
   if(d<0){
     for(var q0=G.ev.length-1;q0>=0&&G.ev[q0].p!==i;q0--);
     if(q0>=0&&G.ev[q0].d){
@@ -533,6 +536,7 @@ function fmt(ms){
   var m=Math.floor(s/60),r=s%60;
   return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;
 }
+function fmtT(ms){if(cfg.tenthsMin&&ms<60000){var d=Math.min(599,Math.max(0,Math.ceil(ms/100)));return Math.floor(d/10)+"."+(d%10)}return fmt(ms)}
 function fmtD(ms){return cfg.tenths?(Math.ceil(ms/100)/10).toFixed(1):String(Math.ceil(ms/1000))}
 var els=[0,1].map(function(i){
   var h=$("#h"+i),c=$("#c"+i);
@@ -544,12 +548,12 @@ function render(){layoutFix();
   for(var i=0;i<2;i++){
     var e=els[i];
     var cls="half "+(i===0?"top":"bottom");
-    if(G.state==="flag"){ if(G.flagged===i)cls+=" flag"; }
+    if(G.state==="flag"){ if(G.flagged===i)cls+=" flag"; else if(G.winner===i)cls+=" win"; }
     else if(G.winner===i)cls+=" win";
     else if(G.state==="paused"&&G.active===i)cls+=" paused";
     else if(G.state==="running"&&G.active===i)cls+=(cfg.flash>0&&G.delay<=0&&G.t[i]<=cfg.flash*1000)?" low":" active";
     e.h.className=cls;
-    e.time.textContent=fmt(G.t[i]);
+    e.time.textContent=fmtT(G.t[i]);
     var showDelay=(G.state==="running"||G.state==="paused")&&G.active===i&&G.D>0&&G.delay>0;
     e.dt.textContent=showDelay?fmtD(G.delay):"";
     e.num.textContent=G.score[i];e.num.style.fontSize=G.score[i]>=10?"62px":"";
@@ -583,11 +587,11 @@ els.forEach(function(e,i){
   var lp=null,done=false;
   e.score.addEventListener("pointerdown",function(ev){
     ev.stopPropagation();done=false;clearTimeout(lp);lp=null;
-    if(G.state==="running")return;
+    if(G.state==="running"||G.state==="flag")return;
     lp=setTimeout(function(){done=true;lp=null;changeScore(i,-1);if(navigator.vibrate){try{navigator.vibrate(40)}catch(x){}}},500);
   });
   e.score.addEventListener("pointerup",function(){
-    if(lp){clearTimeout(lp);lp=null;if(!done&&G.state!=="running"){if(cfg.detail&&!G.money&&G.winner===null)openEntry(i);else changeScore(i,1)}}
+    if(lp){clearTimeout(lp);lp=null;if(!done&&G.state!=="running"&&G.state!=="flag"){if(cfg.detail&&!G.money&&G.winner===null)openEntry(i);else changeScore(i,1)}}
   });
   ["pointerleave","pointercancel"].forEach(function(n){e.score.addEventListener(n,function(){clearTimeout(lp);lp=null})});
   e.score.addEventListener("contextmenu",function(ev){ev.preventDefault()});
@@ -609,10 +613,12 @@ function openSheet(){
     for(var side=1;side>=0;side--){var td=r.insertCell();td.className="sc"+(side===0?" v":"");td.textContent=g.s[side];if(g.p!==side)td.classList.add("lo")}
     var a=r.insertCell();a.className="pts r";a.textContent="+"+g.pts+(g.q?" ?":"");if(g.lab){var sp=document.createElement("div");sp.className="lab2";sp.textContent=g.lab;a.appendChild(sp)}
     var d=r.insertCell();d.className="du r";d.textContent=fmt(Math.round(Math.max(0,g.c-pc)/1000)*1000);pc=Math.max(pc,g.c)});
-  if(!gr.length){var r=tb.insertRow(),c=r.insertCell();c.colSpan=4;c.className="r";c.textContent=t("sheetEmpty")}
-  else{var r2=tb.insertRow();r2.className="tot";var c1=r2.insertCell();c1.colSpan=3;c1.style.textAlign="left";c1.textContent=t("sheetTot");var c2=r2.insertCell();c2.className="du";c2.textContent=fmt(Math.round((G.play||0)/1000)*1000)}
+  var addTL=function(){if(G.state==="flag"&&G.flagged!==null){var rt=tb.insertRow();rt.className="tl";for(var sd=1;sd>=0;sd--){var tc=rt.insertCell();tc.className="sc"+(sd===0?" v":"");tc.textContent=G.score[sd];if(G.flagged===sd)tc.classList.add("lo")}var tx=rt.insertCell();tx.colSpan=2;tx.className="r";tx.textContent=t("sheetTL")((cfg["name"+G.flagged]||"").slice(0,7))}};
+  if(!gr.length){if(G.state==="flag"&&G.flagged!==null)addTL();else{var r=tb.insertRow(),c=r.insertCell();c.colSpan=4;c.className="r";c.textContent=t("sheetEmpty")}}
+  else{addTL();
+    var r2=tb.insertRow();r2.className="tot";var c1=r2.insertCell();c1.colSpan=3;c1.style.textAlign="left";c1.textContent=t("sheetTot");var c2=r2.insertCell();c2.className="du";c2.textContent=fmt(Math.round((G.play||0)/1000)*1000)}
   var rs=$("#sres"),wi=null,wt=false;
-  if(G.winner!==null)wi=G.winner;else if(G.state==="flag"&&G.flagged!==null){wi=1-G.flagged;wt=true}
+  if(G.state==="flag"&&G.flagged!==null){wi=1-G.flagged;wt=true}else if(G.winner!==null)wi=G.winner
   if(wi!==null){rs.style.display="block";rs.textContent=t(wt?"sheetWinT":"sheetWin")(cfg["name"+wi]||"",G.score[wi],G.score[1-wi])}else rs.style.display="none";
   $("#sleg").textContent=gr.some(function(g){return g.lab})?t("sheetLeg"):"";
   $("#sheet").classList.add("open");
@@ -686,7 +692,7 @@ function refreshSetup(skip){
   document.querySelectorAll("#cMode .chip").forEach(function(c){c.classList.toggle("on",c.dataset.m===cfg.mode)});
   var tot=cfg.match*cfg.tpp;
   $("#total").textContent=mo?t("totalMoney")(fmt(cfg.moneyMin*60000),cfg.delay):t("total")(fmt(tot*1000),cfg.match,sec(cfg.tpp),cfg.delay);
-  $("#oSound").checked=cfg.sound;$("#oVibe").checked=cfg.vibe;$("#oClick").checked=cfg.click;$("#oWake").checked=cfg.wake;$("#oTenths").checked=cfg.tenths;$("#oDetail").checked=cfg.detail;$("#oClickType").value=cfg.clickType;if($("#oClickType").value!==cfg.clickType)$("#oClickType").value="soft";$("#oWarnType").value=cfg.warnType;if($("#oWarnType").value!==cfg.warnType)$("#oWarnType").value="dig";$("#oWarn").value=String(cfg.warn);$("#oFlash").value=String(cfg.flash);
+  $("#oSound").checked=cfg.sound;$("#oVibe").checked=cfg.vibe;$("#oClick").checked=cfg.click;$("#oWake").checked=cfg.wake;$("#oTenths").checked=cfg.tenths;$("#oTenthsMin").checked=cfg.tenthsMin;$("#oDetail").checked=cfg.detail;$("#oClickType").value=cfg.clickType;if($("#oClickType").value!==cfg.clickType)$("#oClickType").value="soft";$("#oWarnType").value=cfg.warnType;if($("#oWarnType").value!==cfg.warnType)$("#oWarnType").value="dig";$("#oWarn").value=String(cfg.warn);$("#oFlash").value=String(cfg.flash);
 }
 chips("#cMatch",[1,3,5,7,9,11,13,15,17,19],"match",String,"points");
 chips("#cTpp",[30,60,90,120,180],"tpp",sec,"s");
@@ -715,7 +721,7 @@ applyScoreStyle();
 $("#oFlash").addEventListener("change",function(){cfg.flash=parseInt(this.value,10)||0;save();render()});
 $("#oWarnType").addEventListener("change",function(){cfg.warnType=this.value;save();audio();warnBeep(10);setTimeout(function(){warnBeep(3)},500)});
 $("#oWarn").addEventListener("change",function(){cfg.warn=parseInt(this.value,10)||0;save();if(cfg.warn){audio();warnBeep(cfg.warn);setTimeout(function(){warnBeep(3)},500)}});
-[["#oSound","sound"],["#oVibe","vibe"],["#oClick","click"],["#oWake","wake"],["#oTenths","tenths"],["#oDetail","detail"]].forEach(function(p){
+[["#oSound","sound"],["#oVibe","vibe"],["#oClick","click"],["#oWake","wake"],["#oTenths","tenths"],["#oTenthsMin","tenthsMin"],["#oDetail","detail"]].forEach(function(p){
   $(p[0]).addEventListener("change",function(){cfg[p[1]]=this.checked;save();render();if(p[1]==="sound"&&this.checked){audio();beep(0,880,.15,.3)}});
 });
 function openSetup(){if(G.state==="running")pause();refreshSetup();$("#setup").classList.add("open")}
@@ -743,7 +749,7 @@ function applyLang(){
   document.querySelectorAll(".chips input").forEach(function(i){i.placeholder=t("other")});
   $("#bSet").title=t("settings");$("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
   var bp=$("#bPause span");if(bp&&G.state!=="paused")bp.textContent=t("pause");
-  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.21-u";
+  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.21-y";
   if(typeof applyScoreStyle==="function"&&typeof SSV!=="undefined")applyScoreStyle();if(typeof applyColors==="function"&&typeof CK!=="undefined")applyColors();
 }
 document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener("click",function(){
@@ -830,7 +836,7 @@ document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click"
 applyColors();
 
 /* test hooks (sans effet en usage normal) */
-window.__bg={G:G,tap:tap,tick:tick,startMatch:startMatch,cfg:cfg,setNow:function(f){now=f}};
+window.__bg={G:G,render:render,tap:tap,tick:tick,startMatch:startMatch,cfg:cfg,setNow:function(f){now=f}};
 applyLang();
 refreshSetup();
 startMatch();
