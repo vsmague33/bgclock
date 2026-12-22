@@ -228,8 +228,14 @@ html[data-side=left] #cluster.money{border:0}
 .tht.on{border-color:#3a52c9;box-shadow:0 0 0 1px #3a52c9;font-weight:700}
 .tht.cu{border-style:dashed}
 .thsw{display:flex;height:16px;border-radius:4px;overflow:hidden;margin-bottom:4px;border:1px solid #b9c3e0}.thsw span{flex:1}
-#cdef{all:unset;cursor:pointer;display:block;text-align:center;padding:10px;border-radius:10px;background:#e8ecf7;margin-top:8px}
+#bPers{all:unset;cursor:pointer;display:block;text-align:center;padding:10px;border-radius:10px;background:#e8ecf7;margin-top:8px;font-weight:600}
+.tht.em{opacity:.55;border-color:#c3cbe2}.tht.em .thsw{border-style:dashed;background:#fff}
+#edT{font-size:16px;display:block}#edS{font-size:12px;color:#5a6890;margin:0 0 4px}
+#edMain{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#edMain button,#edRl button{all:unset;cursor:pointer;box-sizing:border-box;padding:10px 14px;border-radius:10px;background:#e8ecf7;text-align:center;font-weight:600}
+#edMain #edSave{background:#3a52c9;color:#fff;flex:1 1 100%}#edMain #edCancel{flex:1}#edMain #edDel{flex:1;color:#b3261e}#edDel.sure{background:#b3261e;color:#fff}
+#edRep{display:none;margin-top:12px}#edRl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}#edRl button{font-size:12px}#edRl .thsw{display:flex;margin-bottom:4px}
 #fs,#manual{background:#e8ecf7;color:inherit;text-decoration:none;margin-top:6px;display:block;text-align:center;padding:10px;border-radius:10px;cursor:pointer}
+#shareBox{text-align:center;margin:6px 0 10px}#shq{width:170px;margin:0 auto;border:1px solid #d5dbec;border-radius:10px;overflow:hidden;background:#fff}#shq svg{display:block;width:100%;height:auto}#shh{font-size:13px;margin:8px 0 2px}#shu{font-size:12px;color:#5a6890}
 </style>
 <div id="entry"><div id="ep"><h2 data-i18n="eTitle">Partie gagnée par</h2><div class="seg" id="eWho"></div><div class="ssub" id="eAway" style="margin:6px 0 0"></div>
 <div class="elab" data-i18n="eType">Type de partie</div><div class="seg" id="eType"></div>
@@ -260,10 +266,11 @@ html[data-side=left] #cluster.money{border:0}
   <div id="prevBox" style="display:none"><button id="bPrev" data-i18n="prevBtn">↶ Revenir au match précédent</button><div class="ssub" id="prevHint" data-i18n="prevHint" style="margin:6px 2px 0"></div></div>
   </div>
   <div class="pane" id="pColors">
-    <div class="sh" data-i18n="hTheme" style="margin-top:2px">Thème</div>
+    <div id="thBox"><div class="sh" data-i18n="hTheme" style="margin-top:2px">Thème</div>
     <div id="thg"></div>
+    <button id="bPers"></button></div>
     <div id="custBox" style="display:none">
-    <div class="sh" data-i18n="hColors">Couleurs</div>
+    <div class="sh" style="margin-top:2px"><b id="edT"></b></div><div id="edS"></div>
     <label class="crow"><span data-i18n="cActive">Joueur actif</span><button type="button" class="swb" id="kActive"></button></label>
     <label class="crow"><span data-i18n="cInactive">Joueur inactif</span><button type="button" class="swb" id="kInactive"></button></label>
     <label class="crow"><span data-i18n="pause">Pause</span><button type="button" class="swb" id="kPaused"></button></label>
@@ -271,10 +278,11 @@ html[data-side=left] #cluster.money{border:0}
     <label class="crow"><span data-i18n="cText">Texte des pendules</span><button type="button" class="swb" id="kText"></button></label>
     <div class="sh" data-i18n="hScore">Score</div>
     <div class="row" id="rScore"><span data-i18n="oScore">Style du score</span><button type="button" id="oScore"></button><div id="ssList"></div></div>
-    <button id="cdef"></button>
+    <div id="edMain"><button type="button" id="edSave" data-i18n="edSave">Enregistrer</button><button type="button" id="edCancel" data-i18n="eCancel">Annuler</button><button type="button" id="edDel"></button></div>
+    <div id="edRep"><div data-i18n="edFull">Les 3 emplacements sont pleins. Remplacer lequel ?</div><div id="edRl"></div></div>
     </div>
-    <div class="sh" data-i18n="hFlash">Alerte</div>
-    <label class="row rs"><span data-i18n="oFlash">Clignotement rouge dans les dernières secondes</span><select id="oFlash"><option value="0" data-i18n="wOff">Désactivé</option><option value="10" data-i18n="w10">10 dernières s</option><option value="15" data-i18n="w15">15 dernières s</option></select></label>
+    <div id="flBox"><div class="sh" data-i18n="hFlash">Alerte</div>
+    <label class="row rs"><span data-i18n="oFlash">Clignotement rouge dans les dernières secondes</span><select id="oFlash"><option value="0" data-i18n="wOff">Désactivé</option><option value="10" data-i18n="w10">10 dernières s</option><option value="15" data-i18n="w15">15 dernières s</option></select></label></div>
   </div>
   <div class="pane" id="pSounds">
     <label class="row"><span data-i18n="oSound">Alarme sonore</span><input type="checkbox" id="oSound"></label>
@@ -298,7 +306,9 @@ html[data-side=left] #cluster.money{border:0}
     <label class="row"><span data-i18n="oWake">Garder l'écran allumé</span><input type="checkbox" id="oWake"></label>
     <a id="fs" data-i18n="fs">Plein écran</a>
     <a id="manual" data-i18n="manual" target="_blank" rel="noopener">Manuel d'utilisation (PDF)</a>
-    <div class="ver">BG Clock · version 2026.12.22-b<br>Created by Valéry Smague 2026</div>
+    <div class="sh" data-i18n="shareT">Partager l'appli</div>
+    <div id="shareBox"><div id="shq"><svg id="qrs" viewBox="0 0 33 33" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="33" height="33" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM16 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM18 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM15 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM30 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM30 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM29 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM2 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM29 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM30 20h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM30 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM29 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM25 27h1v1h-1zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1z" fill="#000"/></svg></div><div id="shh" data-i18n="shareH"></div><div id="shu">vsmague33.github.io/bgclock</div></div>
+    <div class="ver">BG Clock · version 2026.12.23-a<br>Created by Valéry Smague 2026</div>
     <div class="ver" data-i18n="stats">Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.</div>
   </div>
   <div class="actions"><button id="close" data-i18n="close">Fermer</button><button id="go" data-i18n="go">Nouveau match</button></div>
@@ -310,19 +320,21 @@ html[data-side=left] #cluster.money{border:0}
 var $=function(s,r){return (r||document).querySelector(s)};
 var DEF={match:7,tpp:120,delay:12,sound:true,vibe:true,click:false,clickType:"soft",warn:0,warnType:"dig",flash:0,scoreStyle:"light",detail:false,side:"right",wake:true,tenths:false,tenthsMin:true,lang:"fr",mode:"match",moneyMin:15,name0:"Adv.",name1:"Moi",cActive:"#34b38f",cInactive:"#8ea6d8",cPaused:"#c9b27a",cFlag:"#dd3333",cText:"auto",theme:"Classique",themeBase:"Classique",barMode:"light"};
 var cfg=Object.assign({},DEF);
-try{var s=JSON.parse(localStorage.getItem("bgclock")||"{}");Object.assign(cfg,s);if(s.theme===undefined){var c0=DEF;var same=["cActive","cInactive","cPaused","cFlag","cText"].every(function(k){return cfg[k]===c0[k]})&&cfg.scoreStyle==="light";cfg.theme=same?"Classique":"custom";cfg.themeBase="Classique";if(!same){cfg.custom={cActive:cfg.cActive,cInactive:cfg.cInactive,cPaused:cfg.cPaused,cFlag:cfg.cFlag,cText:cfg.cText,scoreStyle:cfg.scoreStyle,barMode:"light"}}}}catch(e){}
+try{var s=JSON.parse(localStorage.getItem("bgclock")||"{}");Object.assign(cfg,s);if(s.theme===undefined){var c0=DEF;var same=["cActive","cInactive","cPaused","cFlag","cText"].every(function(k){return cfg[k]===c0[k]})&&cfg.scoreStyle==="light";cfg.theme=same?"Classique":"c1";cfg.themeBase="Classique";if(!same){cfg.customs={c1:{cActive:cfg.cActive,cInactive:cfg.cInactive,cPaused:cfg.cPaused,cFlag:cfg.cFlag,cText:cfg.cText,scoreStyle:cfg.scoreStyle,barMode:"light",base:"Classique"}}}}}catch(e){}
+if(cfg.theme==="custom"){cfg.customs=cfg.customs||{};var cc=cfg.custom||{};if(!cc.cActive){var CUKX=["cActive","cInactive","cPaused","cFlag","cText","scoreStyle","barMode"];cc={};CUKX.forEach(function(k){cc[k]=cfg[k]});cc.base=cfg.themeBase||"Classique"}cfg.customs.c1=cc;cfg.theme="c1"}
+delete cfg.custom;
 if(cfg.lang!=="en")cfg.lang="fr";
 if(cfg.name1==="Valéry")cfg.name1=(cfg.lang==="en"?"Me":"Moi");
 if(cfg.name0==="Adversaire"||cfg.name0==="Opponent"||(cfg.name0==="Opp."&&cfg.lang!=="en"))cfg.name0=(cfg.lang==="en"?"Opp.":"Adv.");
 var TX={
 fr:{settings:"Réglages",tabMatch:"Match",tabColors:"Couleurs",tabSounds:"Sons",hSounds:"Sons",hPlayers:"Joueurs",hAlerts:"Alertes",hTime:"Affichage du temps",hScreen:"Écran",cnTitle:"Nouveau match ?",cnText:"Le match en cours (score, temps, feuille de score) sera remplacé. Vous pourrez le retrouver avec « Revenir au match précédent » dans les réglages.",cnOk:"Nouveau match",prevBtn:"↶ Revenir au match précédent",prevHint:"Rétablit le match en cours avant le dernier « Nouveau match ».",oDetail:"Saisie détaillée du score",oSide:"Position du score",sideL:"Gauche",sideR:"Droite",wTitle:"Score à vérifier",wText:function(n,p){return "Vous avez saisi +"+p+" pour "+n+". Cette valeur est inhabituelle (1, 2 ou 3 fois le cube)."},wFix:"Corriger",wOk:"C'est bon",eTitle:"Partie gagnée par",eType:"Type de partie",eSimple:"Simple",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube non jouable en Crawford.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", cube à "+c+" = "+p+(p>1?" points":" point")},eCancel:"Annuler",eOk:"Valider",eSheet:"Feuille de score",sheet:"Feuille de score",sheetSub:function(n,g){return "Match en "+n+" · "+g+(g>1?" parties":" partie")},sheetPts:"Pts",sheetDur:"Durée",sheetWin:function(n,a,b){return "Vainqueur : "+n+" · "+a+" – "+b},sheetTL:function(n){return "Perdu au temps : "+n},sheetWinT:function(n,a,b){return "Vainqueur au temps : "+n+" · "+a+" – "+b},sheetLeg:"S(imple) / G(ammon) / B(ackgammon)\n×N = cube à N",sheetTot:"Temps de jeu total",sheetEmpty:"Aucune partie terminée",hScore:"Score",oScore:"Style du score",ssLight:"Clair",ssYellow:"Jaune sur noir",ssNavy:"Blanc sur bleu nuit",ssBY:"Noir sur jaune",ssRed:"Blanc sur rouge",tabParams:"Options",matchLen:"Longueur du match (points)",tpp:"Temps par point de match",delay:"Temps avant décompte (délai)",
- cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",cdef:function(n){return "Revenir au thème « "+n+" »"},hTheme:"Thème",pauseHint:"Maintenir : fin de partie",gameOver:"Partie terminée",hColors:"Couleurs",hFlash:"Alerte",ssBlack:"Blanc sur noir",th0:"Classique",th1:"Nuit",th2:"Tapis",th3:"Océan",th4:"Contraste",th5:"Mono",th6:"Daltonien",thC:"Perso",cpNew:"Nouvelle couleur",cpAuto:"Auto",cpHint:"Pastille en pointillés : couleur par défaut.",cpWarn:"Texte peu lisible sur certaines couleurs.",
+ cActive:"Joueur actif",cInactive:"Joueur inactif",pause:"Pause",cFlag:"Temps écoulé",cText:"Texte des pendules",hTheme:"Thème",pauseHint:"Maintenir : fin de partie",gameOver:"Partie terminée",hColors:"Couleurs",hFlash:"Alerte",ssBlack:"Blanc sur noir",th0:"Classique",th1:"Nuit",th2:"Tapis",th3:"Océan",th4:"Contraste",th5:"Mono",th6:"Daltonien",shareT:"Partager l'appli",shareH:"Faites scanner ce code pour ouvrir BG Clock sur un autre téléphone.",th7:"Sable",th8:"Graphite",thP:"Perso",persBtn:"Personnaliser…",modBtn:"Modifier",edSave:"Enregistrer",edDel:"Supprimer",edDel2:"Confirmer la suppression",edFull:"Les 3 emplacements sont pleins. Remplacer lequel ?",edNew:"Nouveau thème perso",edFrom:function(n){return "Départ : "+n},cpNew:"Nouvelle couleur",cpAuto:"Auto",cpHint:"Pastille en pointillés : couleur par défaut.",cpWarn:"Texte peu lisible sur certaines couleurs.",
  nBottom:"Joueur du bas",nTop:"Joueur du haut",oSound:"Alarme sonore",oVibe:"Vibration",oClick:"Clic à chaque coup",oClickType:"Type de clic",ckSoft:"Doux",ckPush:"Poussoir",ckWood:"Bloc de bois",oWarnType:"Son des bips",stats:"Cette application compte anonymement le nombre d'ouvertures et d'appareils où elle est installée (GoatCounter), sans cookies ni données personnelles.",wtTic:"Tic d'horloge",wtDig:"Numérique",wtWood:"Bois",oWarn:"Bips dans les dernières secondes",oFlash:"Clignotement rouge dans les dernières secondes",wOff:"Désactivé",w10:"10 s",w15:"15 s",oTenthsMin:"Dernière minute en dixièmes de seconde",oTenths:"Dixièmes de seconde sur le délai",oWake:"Garder l'écran allumé",fs:"Plein écran",manual:"Manuel d'utilisation (PDF)",
  close:"Fermer",mode:"Type de partie",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Temps par joueur",totalMoney:function(f,d){return "Temps de départ par joueur : "+f+", puis décompte après "+d+" s de délai à chaque coup."},resetMatch:"Remettre le match à zéro",go:"Nouveau match",undo:"Annuler",end:"Fin partie",newMatch:"Nouveau match",resume:"Reprendre",sure:"Sûr ?",matchIn1:"Match",matchIn2:"en",won:"gagné",timeUp:"TEMPS ÉCOULÉ",matchWon:"Match gagné",other:"autre",
  defName0:"Adv.",defName1:"Moi",title:"BG Clock – Pendule de Backgammon",
  total:function(f,m,tp,d){return "Temps de départ par joueur : "+f+" ("+m+" × "+tp+"), puis décompte après "+d+" s de délai à chaque coup."}},
 en:{settings:"Settings",tabMatch:"Match",tabColors:"Colors",tabSounds:"Sounds",hSounds:"Sounds",hPlayers:"Players",hAlerts:"Alerts",hTime:"Time display",hScreen:"Screen",cnTitle:"New match?",cnText:"The current match (score, time, score sheet) will be replaced. You can get it back with “Back to previous match” in the settings.",cnOk:"New match",prevBtn:"↶ Back to previous match",prevHint:"Restores the match in progress before the last “New match”.",oDetail:"Detailed score entry",oSide:"Score position",sideL:"Left",sideR:"Right",wTitle:"Check the score",wText:function(n,p){return "You entered +"+p+" for "+n+". This value is unusual (1, 2 or 3 times the cube)."},wFix:"Fix",wOk:"It's fine",eTitle:"Game won by",eType:"Game type",eSimple:"Single",eGammon:"Gammon",eBack:"Backgammon",eCube:"Cube",eNoCube:"Cube not playable in the Crawford game.",eAway:function(a,x,b,y){return a+" · "+x+" away / "+b+" · "+y+" away"},eTot:function(ty,c,p){return ty+", "+c+" cube"+" = "+p+(p>1?" points":" point")},eCancel:"Cancel",eOk:"Confirm",eSheet:"Score sheet",sheet:"Score sheet",sheetSub:function(n,g){return "Match to "+n+" · "+g+(g>1?" games":" game")},sheetPts:"Pts",sheetDur:"Time",sheetWin:function(n,a,b){return "Winner: "+n+" · "+a+" – "+b},sheetTL:function(n){return "Lost on time: "+n},sheetWinT:function(n,a,b){return "Winner on time: "+n+" · "+a+" – "+b},sheetLeg:"S(ingle) / G(ammon) / B(ackgammon)\n×N = N cube",sheetTot:"Total playing time",sheetEmpty:"No game finished yet",hScore:"Score",oScore:"Score style",ssLight:"Light",ssYellow:"Yellow on black",ssNavy:"White on navy",ssBY:"Black on yellow",ssRed:"White on red",tabParams:"Options",matchLen:"Match length (points)",tpp:"Time per match point",delay:"Delay before countdown",
- cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",cdef:function(n){return "Back to theme “"+n+"”"},hTheme:"Theme",pauseHint:"Hold: end game",gameOver:"Game ended",hColors:"Colors",hFlash:"Alert",ssBlack:"White on black",th0:"Classic",th1:"Night",th2:"Felt",th3:"Ocean",th4:"Contrast",th5:"Mono",th6:"Colorblind",thC:"Custom",cpNew:"New color",cpAuto:"Auto",cpHint:"Dashed circle: default color.",cpWarn:"Text hard to read on some colors.",
+ cActive:"Active player",cInactive:"Inactive player",pause:"Pause",cFlag:"Time up",cText:"Clock text",hTheme:"Theme",pauseHint:"Hold: end game",gameOver:"Game ended",hColors:"Colors",hFlash:"Alert",ssBlack:"White on black",th0:"Classic",th1:"Night",th2:"Felt",th3:"Ocean",th4:"Contrast",th5:"Mono",th6:"Colorblind",shareT:"Share the app",shareH:"Have someone scan this code to open BG Clock on their phone.",th7:"Sand",th8:"Graphite",thP:"Custom",persBtn:"Customize…",modBtn:"Edit",edSave:"Save",edDel:"Delete",edDel2:"Confirm delete",edFull:"All 3 slots are full. Replace which?",edNew:"New custom theme",edFrom:function(n){return "Based on "+n},cpNew:"New color",cpAuto:"Auto",cpHint:"Dashed circle: default color.",cpWarn:"Text hard to read on some colors.",
  nBottom:"Bottom player",nTop:"Top player",oSound:"Sound alarm",oVibe:"Vibration",oClick:"Click on each move",oClickType:"Click type",ckSoft:"Soft",ckPush:"Push button",ckWood:"Wood block",oWarnType:"Beep sound",stats:"This app anonymously counts how many times it is opened and on how many devices it is installed (GoatCounter), with no cookies and no personal data.",wtTic:"Clock tick",wtDig:"Digital",wtWood:"Wood",oWarn:"Beeps in the last seconds",oFlash:"Red blinking in the last seconds",wOff:"Off",w10:"10 s",w15:"15 s",oTenthsMin:"Last minute in tenths of a second",oTenths:"Tenths of a second on the delay",oWake:"Keep screen on",fs:"Full screen",manual:"User manual (PDF)",
  close:"Close",mode:"Game type",modeMatch:"Match",modeMoney:"Money game",moneyTime:"Time per player",totalMoney:function(f,d){return "Starting time per player: "+f+", then the clock runs after a "+d+" s delay on every move."},resetMatch:"Reset the match",go:"New match",undo:"Undo",end:"End game",newMatch:"New match",resume:"Resume",sure:"Sure?",matchIn1:"Match",matchIn2:"to",won:"won",timeUp:"TIME UP",matchWon:"Match won",other:"other",
  defName0:"Opp.",defName1:"Me",title:"BG Clock – Backgammon match clock",
@@ -755,7 +767,7 @@ function applyScoreStyle(){
   if(e)e.innerHTML=ssChip(cur)+"<span>"+t(cur[1])+" \u25BE</span>";
   var l=$("#ssList");if(l){l.innerHTML="";SSV.forEach(function(v){var d=document.createElement("div");if(v[0]===cfg.scoreStyle)d.className="sel";
     d.innerHTML=ssChip(v)+'<span class="n">'+t(v[1])+"</span>"+(v[0]===cfg.scoreStyle?"<b>\u2713</b>":"");
-    d.addEventListener("click",function(ev){ev.stopPropagation();cfg.scoreStyle=v[0];l.classList.remove("open");applyScoreStyle();markCustom();save()});l.appendChild(d)})}
+    d.addEventListener("click",function(ev){ev.stopPropagation();cfg.scoreStyle=v[0];l.classList.remove("open");applyScoreStyle();renderThemes()});l.appendChild(d)})}
 }
 $("#oScore").addEventListener("click",function(ev){ev.stopPropagation();var l=$("#ssList");l.classList.toggle("open");if(l.classList.contains("open"))setTimeout(function(){try{l.scrollIntoView({block:"nearest"})}catch(e){}},30)});
 document.addEventListener("click",function(){var l=$("#ssList");if(l)l.classList.remove("open")});
@@ -773,7 +785,7 @@ $("#oWarn").addEventListener("change",function(){cfg.warn=parseInt(this.value,10
 function buildSegSel(){["oClickType","oWarn","oWarnType","oFlash"].forEach(function(id){var s=$("#"+id),row=s.parentNode,box=row.querySelector(".seg");if(!box){box=document.createElement("span");box.className="seg";row.appendChild(box)}box.innerHTML="";[].forEach.call(s.options,function(o){var b=document.createElement("button");b.type="button";b.textContent=o.textContent;if(o.value===s.value)b.className="on";b.addEventListener("click",function(e){e.preventDefault();s.value=o.value;s.dispatchEvent(new Event("change"));buildSegSel()});box.appendChild(b)})})}
 function openSetup(){if(G.state==="running")pause();refreshSetup();$("#setup").classList.add("open")}
 $("#bSet").addEventListener("click",openSetup);
-$("#close").addEventListener("click",function(){$("#setup").classList.remove("open");save()});
+$("#close").addEventListener("click",function(){if(ed)edCancel();$("#setup").classList.remove("open");save()});
 $("#go").addEventListener("click",function(){
   if(cfg.match<1)cfg.match=1;
   save();
@@ -796,7 +808,7 @@ function applyLang(){
   document.querySelectorAll(".chips input").forEach(function(i){i.placeholder=t("other")});
   $("#bSet").title=t("settings");$("#nTop").placeholder=t("defName0");$("#nBottom").placeholder=t("defName1");
   var bp=$("#bPause span");if(bp&&G.state!=="paused")bp.textContent=t("pause");
-  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.22-b";
+  $("#manual").href="https://vsmague33.github.io/bgclock/docs/"+(cfg.lang==="en"?"user-manual-EN.pdf":"manuel-FR.pdf")+"?v=2026.12.23-a";
   if(typeof applyScoreStyle==="function"&&typeof SSV!=="undefined")applyScoreStyle();if(typeof applyColors==="function"&&typeof CK!=="undefined"&&typeof BARS!=="undefined"){applyColors();renderThemes()}
 }
 document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener("click",function(){
@@ -825,23 +837,41 @@ function applyColors(){
   var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute("content",cfg.cInactive);
 }
 var CUK=["cActive","cInactive","cPaused","cFlag","cText","scoreStyle","barMode"];
-function snapCustom(){if(cfg.theme!=="custom")return;var o={};CUK.forEach(function(k){o[k]=cfg[k]});o.base=cfg.themeBase;cfg.custom=o}
-function markCustom(){if(cfg.theme!=="custom"){cfg.themeBase=cfg.theme;cfg.theme="custom"}snapCustom();renderThemes()}
-function themeName(n){return n==="custom"?t("thC"):t("th"+THN.indexOf(n))}
-function applyTheme(n){
-  if(n==="custom"){cfg.theme="custom";if(cfg.custom){CUK.forEach(function(k){if(cfg.custom[k]!==undefined)cfg[k]=cfg.custom[k]});if(cfg.custom.base)cfg.themeBase=cfg.custom.base}else snapCustom()}
-  else{var p=THM[n];cfg.theme=n;cfg.themeBase=n;cfg.cActive=p.a;cfg.cInactive=p.i;cfg.cPaused=p.p;cfg.cFlag=p.f;cfg.cText=p.x;cfg.scoreStyle=p.sc;cfg.barMode=p.bar}
+var SLOTS=["c1","c2","c3"],ed=null;
+function isSlot(n){return SLOTS.indexOf(n)>=0}
+function curVals(){var o={};CUK.forEach(function(k){o[k]=cfg[k]});return o}
+function themeVals(n){if(THM[n]){var p=THM[n];return {cActive:p.a,cInactive:p.i,cPaused:p.p,cFlag:p.f,cText:p.x,scoreStyle:p.sc,barMode:p.bar,base:n}}return (cfg.customs&&cfg.customs[n])||null}
+function themeName(n){return isSlot(n)?t("thP")+" "+(SLOTS.indexOf(n)+1):t("th"+THN.indexOf(n))}
+function applyTheme(n){var v=themeVals(n);if(!v){n="Classique";v=themeVals(n)}
+  cfg.theme=n;CUK.forEach(function(k){if(v[k]!==undefined)cfg[k]=v[k]});cfg.themeBase=v.base||"Classique";
   applyScoreStyle();applyColors();renderThemes();save()}
+function normTheme(){var n=cfg.theme;if(!themeVals(n))n="Classique";var v=themeVals(n);cfg.theme=n;CUK.forEach(function(k){if(v[k]!==undefined)cfg[k]=v[k]});cfg.themeBase=v.base||"Classique";applyScoreStyle()}
+function openEd(slot){ed={slot:slot||null,snap:curVals(),th:cfg.theme,base:cfg.themeBase,rep:false,del:false};renderThemes()}
+function edCancel(){if(!ed)return;var s=ed;ed=null;CUK.forEach(function(k){cfg[k]=s.snap[k]});cfg.theme=s.th;cfg.themeBase=s.base;applyScoreStyle();applyColors();renderThemes()}
+function edStore(slot){var o=curVals();o.base=cfg.themeBase;cfg.customs=cfg.customs||{};cfg.customs[slot]=o;cfg.theme=slot;ed=null;applyScoreStyle();applyColors();renderThemes();save()}
+function renderEd(){
+  $("#edT").textContent=ed.slot?themeName(ed.slot):t("edNew");
+  $("#edS").textContent=t("edFrom")(themeName(cfg.themeBase||"Classique"));
+  var has=ed.slot&&cfg.customs&&cfg.customs[ed.slot];
+  $("#edMain").style.display=ed.rep?"none":"flex";$("#edRep").style.display=ed.rep?"block":"none";
+  $("#edDel").style.display=has?"":"none";$("#edDel").textContent=t(ed.del?"edDel2":"edDel");$("#edDel").classList.toggle("sure",!!ed.del);
+  if(ed.rep){var r=$("#edRl");r.innerHTML="";SLOTS.forEach(function(s){var c=cfg.customs[s],b=document.createElement("button");b.type="button";
+    b.innerHTML='<span class="thsw"><span style="background:'+c.cActive+'"></span><span style="background:'+c.cInactive+'"></span><span style="background:'+c.cPaused+'"></span></span>'+themeName(s);
+    b.addEventListener("click",function(){edStore(s)});r.appendChild(b)})}
+}
 function renderThemes(){
-  var g=$("#thg");if(!g)return;g.innerHTML="";
-  function tile(n,v,lab){var b=document.createElement("button");b.type="button";b.className="tht"+(n==="custom"?" cu":"")+(cfg.theme===n?" on":"");
+  var g=$("#thg");if(!g)return;
+  var e=!!ed;$("#thBox").style.display=e?"none":"block";$("#custBox").style.display=e?"block":"none";$("#flBox").style.display=e?"none":"block";
+  if(e){renderEd();return}
+  g.innerHTML="";
+  function tile(n,v,lab,cls,fn){var b=document.createElement("button");b.type="button";b.className="tht"+(cls||"")+(cfg.theme===n?" on":"");
     b.innerHTML='<div class="thsw"><span style="background:'+v.a+'"></span><span style="background:'+v.i+'"></span><span style="background:'+v.p+'"></span></div>'+lab;
-    b.addEventListener("click",function(){applyTheme(n)});g.appendChild(b)}
-  THN.forEach(function(n,k){tile(n,THM[n],t("th"+k))});
-  var c=cfg.custom||{cActive:cfg.cActive,cInactive:cfg.cInactive,cPaused:cfg.cPaused};
-  tile("custom",{a:c.cActive,i:c.cInactive,p:c.cPaused},t("thC"));
-  $("#custBox").style.display=cfg.theme==="custom"?"block":"none";
-  var d=$("#cdef");if(d)d.textContent=t("cdef")(themeName(cfg.themeBase||"Classique"));
+    b.addEventListener("click",fn);g.appendChild(b)}
+  THN.forEach(function(n,k){tile(n,THM[n],t("th"+k),"",function(){applyTheme(n)})});
+  SLOTS.forEach(function(s,k){var c=cfg.customs&&cfg.customs[s];
+    if(c)tile(s,{a:c.cActive,i:c.cInactive,p:c.cPaused},themeName(s)," cu",function(){applyTheme(s)});
+    else tile(s,{a:"#e4e8f2",i:"#e4e8f2",p:"#e4e8f2"},themeName(s),"  cu em",function(){openEd(s)})});
+  $("#bPers").textContent=t(isSlot(cfg.theme)?"modBtn":"persBtn");
 }
 
 var THM={
@@ -851,10 +881,13 @@ Tapis:{a:"#2f8a5f",i:"#6b4630",p:"#9a7b3d",f:"#dd3333",x:"#ffffff",sc:"navy",bar
 "Océan":{a:"#2aa7c9",i:"#a9c7dc",p:"#c9bf8a",f:"#dd3333",x:"#0f2a3a",sc:"navy",bar:"light"},
 Contraste:{a:"#ffd400",i:"#ffffff",p:"#b5b5b5",f:"#dd3333",x:"#000000",sc:"yellow",bar:"light"},
 Mono:{a:"#f2f2f2",i:"#8c8c8c",p:"#cfcfcf",f:"#dd3333",x:"#000000",sc:"black",bar:"light"},
-Daltonien:{a:"#f5a03c",i:"#5b8fd6",p:"#c9c9c9",f:"#7a1fa2",x:"#101820",sc:"light",bar:"light"}};
-var THN=["Classique","Nuit","Tapis","Océan","Contraste","Mono","Daltonien"];
+Daltonien:{a:"#f5a03c",i:"#5b8fd6",p:"#c9c9c9",f:"#7a1fa2",x:"#101820",sc:"light",bar:"light"},
+Sable:{a:"#e3b25a",i:"#f0e4cf",p:"#cfc4ad",f:"#dd3333",x:"#2b1a0e",sc:"light",bar:"light"},
+Graphite:{a:"#2f7f8f",i:"#2b2f36",p:"#50565f",f:"#dd3333",x:"#f2f2f2",sc:"yellow",bar:"graph"}};
+var THN=["Classique","Nuit","Tapis","Océan","Contraste","Mono","Daltonien","Sable","Graphite"];
 var BARS={light:{bar:"#f4f6fb",bt:"#26365e",big:"#e9eef9",bigt:"#14203a",bbd:"#cfd6e8",bac:"#dfe5f5",bigac:"#cdd8f2",midbg:"#e8ecf8",midtx:"#1b2340"},
 nuit:{bar:"#1c2238",bt:"#dfe6ff",big:"#262f4d",bigt:"#f2f5ff",bbd:"#3a4468",bac:"#323d66",bigac:"#3c4878",midbg:"#2a3354",midtx:"#e8ecff"},
+graph:{bar:"#22262c",bt:"#e6e8ec",big:"#2e333b",bigt:"#f2f2f2",bbd:"#434a55",bac:"#3a404a",bigac:"#444b57",midbg:"#333944",midtx:"#e6e8ec"},
 tapis:{bar:"#3a2618",bt:"#f1e4d2",big:"#4a3222",bigt:"#ffffff",bbd:"#5e4531",bac:"#5a4030",bigac:"#6a4c37",midbg:"#4a3222",midtx:"#f1e4d2"}};
 var PRE={cActive:["#34b38f","#22c55e","#1f7a4d","#14b8a6","#facc15","#fb923c","#f472b6","#ffffff"],
 cInactive:["#8ea6d8","#3b5bb5","#64748b","#cbd5e1","#475569","#a78bfa","#7c9885","#111827"],
@@ -907,15 +940,19 @@ dragPick($("#cSV"),function(e){var r=$("#cSV").getBoundingClientRect();cp.auto=f
 dragPick($("#cH"),function(e){var r=$("#cH").getBoundingClientRect();cp.auto=false;cp.h=Math.max(0,Math.min(359.9,(e.clientX-r.left)/r.width*360));cpRender()});
 $("#cpCancel").addEventListener("click",function(){$("#cpk").classList.remove("open")});
 $("#cpk").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
-$("#cpOk").addEventListener("click",function(){cfg[cpKey]=cp.auto?"auto":cpHex();$("#cpk").classList.remove("open");applyColors();markCustom();save()});
+$("#cpOk").addEventListener("click",function(){cfg[cpKey]=cp.auto?"auto":cpHex();$("#cpk").classList.remove("open");applyColors();renderThemes()});
 CK.forEach(function(c){document.getElementById(c[0]).addEventListener("click",function(){openPick(c[1])})});
-$("#cdef").addEventListener("click",function(){applyTheme(THM[cfg.themeBase]?cfg.themeBase:"Classique")});
+$("#bPers").addEventListener("click",function(){openEd(isSlot(cfg.theme)?cfg.theme:null)});
+$("#edCancel").addEventListener("click",edCancel);
+$("#edSave").addEventListener("click",function(){var sl=ed.slot||SLOTS.filter(function(x){return !(cfg.customs&&cfg.customs[x])})[0];if(!sl){ed.rep=true;renderThemes();return}edStore(sl)});
+$("#edDel").addEventListener("click",function(){if(!ed.del){ed.del=true;renderThemes();return}var sl=ed.slot,b=ed.base;delete cfg.customs[sl];ed=null;applyTheme(THM[b]?b:"Classique")});
 document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+  if(ed)edCancel();
   document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===t)});
   document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id===t.dataset.p)});
   $("#go").style.display=t.dataset.p==="pMatch"?"":"none";
 })});
-applyColors();renderThemes();
+normTheme();applyColors();renderThemes();
 
 /* test hooks (sans effet en usage normal) */
 window.__bg={openEntry:function(i){openEntry(i)},G:G,render:render,tap:tap,tick:tick,startMatch:startMatch,cfg:cfg,setNow:function(f){now=f}};
